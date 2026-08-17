@@ -1,0 +1,1681 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFM × 灵笼联动商业化拆解</title>
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --card2: #F0EDE6;
+    --border: #E5E0D8;
+    --border2: #CCC5BA;
+    --text: #000000;
+    --muted: #333333;
+    --muted2: #555555;
+    --green: #2D9F6F;
+    --blue: #4A8FD6;
+    --accent2: #5BB8D4;
+    --gold: #C8952E;
+    --orange: #D4853A;
+    --crimson: #C04040;
+    --purple: #8B6BAE;
+    --red: #C94452;
+    --amber: #C89030;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 52px 40px 32px;
+    background: linear-gradient(135deg, #F7F5F0 0%, #EDE8DF 50%, #F2EFE8 100%);
+    border-bottom: 2px solid var(--border2);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -30%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(192,64,64,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -20%; left: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(74,143,214,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px;
+    background: linear-gradient(135deg, #8B2A2A 0%, #A06820 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle { font-size: 17px; color: var(--crimson); margin-bottom: 22px; letter-spacing: 0.5px; }
+  .hero .meta { display: flex; gap: 22px; font-size: 13px; color: var(--muted2); flex-wrap: wrap; }
+  .hero .meta span { display: flex; align-items: center; gap: 6px; }
+  .hero .meta .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .tag-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .tag {
+    display: inline-flex; padding: 4px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; border: 1px solid;
+  }
+  .tag-red { color: #C04040; border-color: rgba(192,64,64,0.30); background: rgba(192,64,64,0.08); }
+  .tag-blue { color: #4A8FD6; border-color: rgba(74,143,214,0.30); background: rgba(74,143,214,0.08); }
+  .tag-gold { color: #C8952E; border-color: rgba(200,149,46,0.30); background: rgba(200,149,46,0.08); }
+  .tag-purple { color: #8B6BAE; border-color: rgba(139,107,174,0.30); background: rgba(139,107,174,0.08); }
+  .tag-green { color: #2D9F6F; border-color: rgba(45,159,111,0.30); background: rgba(45,159,111,0.08); }
+
+  .container { max-width: 1560px; margin: 0 auto; padding: 40px 48px; }
+
+  /* ===== Section ===== */
+  .section {
+    margin-bottom: 48px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 16px; padding: 32px 44px;
+  }
+  .section-title {
+    font-size: 22px; font-weight: 700; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border2);
+  }
+  .section-title .icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .sub-title {
+    font-size: 17px; font-weight: 700; margin-bottom: 16px;
+    padding-left: 14px; border-left: 3px solid var(--crimson);
+  }
+  .sub-title.st-blue { border-left-color: var(--blue); }
+  .sub-title.st-green { border-left-color: var(--green); }
+  .sub-title.st-gold { border-left-color: var(--gold); }
+
+  /* ===== Overview ===== */
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-bottom: 48px;
+  }
+  .overview-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px; position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .overview-card:hover { border-color: var(--border2); background: rgba(0,0,0,0.02); }
+  .overview-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .overview-card.oc-red::after { background: linear-gradient(90deg, var(--crimson), var(--amber)); }
+  .overview-card.oc-blue::after { background: linear-gradient(90deg, var(--blue), var(--accent2)); }
+  .overview-card.oc-gold::after { background: linear-gradient(90deg, var(--gold), var(--orange)); }
+  .overview-card.oc-green::after { background: linear-gradient(90deg, var(--green), var(--accent2)); }
+  .oc-label { font-size: 13px; color: var(--blue); margin-bottom: 8px; }
+  .oc-value { font-size: 28px; font-weight: 800; }
+  .oc-sub { font-size: 12px; color: var(--muted2); margin-top: 6px; }
+
+  /* ===== Table ===== */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .data-table thead th {
+    text-align: left; padding: 12px 16px; font-weight: 700;
+    font-size: 12px; color: var(--muted2); border-bottom: 2px solid var(--border2);
+    white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .data-table tbody td {
+    padding: 14px 16px; border-bottom: 1px solid rgba(0,0,0,0.06); vertical-align: top;
+  }
+  .data-table tbody tr:hover { background: rgba(0,0,0,0.03); }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .item-name { font-weight: 600; color: var(--text); }
+  .item-sub { font-size: 12px; color: var(--muted2); margin-top: 2px; }
+  .pill {
+    display: inline-flex; padding: 3px 12px; border-radius: 12px;
+    font-size: 12px; font-weight: 600;
+  }
+  .pill-free { background: rgba(45,159,111,0.10); color: #2D9F6F; }
+  .pill-pay { background: rgba(200,149,46,0.10); color: #C8952E; }
+  .pill-mix { background: rgba(74,143,214,0.10); color: #4A8FD6; }
+  .pill-red { background: rgba(192,64,64,0.10); color: #C04040; }
+  .pill-purple { background: rgba(139,107,174,0.10); color: #8B6BAE; }
+
+  /* ===== Resource Tier ===== */
+  .tier-section {
+    margin-bottom: 24px; padding: 24px;
+    background: rgba(0,0,0,0.02); border: 1px solid var(--border);
+    border-radius: 12px; position: relative; overflow: hidden;
+  }
+  .tier-section::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .tier-section.tier-red::before { background: linear-gradient(180deg, var(--crimson), var(--amber)); }
+  .tier-section.tier-blue::before { background: linear-gradient(180deg, var(--blue), var(--accent2)); }
+  .tier-section.tier-green::before { background: linear-gradient(180deg, var(--green), var(--accent2)); }
+  .tier-section.tier-gray::before { background: linear-gradient(180deg, var(--muted2), #555555); }
+  .tier-section.tier-gold::before { background: linear-gradient(180deg, var(--gold), var(--orange)); }
+  .tier-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  }
+  .tier-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .tier-dot.td-red { background: var(--crimson); box-shadow: 0 0 8px rgba(192,64,64,0.25); }
+  .tier-dot.td-blue { background: var(--blue); box-shadow: 0 0 8px rgba(74,143,214,0.25); }
+  .tier-dot.td-green { background: var(--green); box-shadow: 0 0 8px rgba(45,159,111,0.25); }
+  .tier-dot.td-gray { background: #555555; box-shadow: 0 0 8px rgba(85,85,85,0.2); }
+  .tier-name { font-size: 17px; font-weight: 700; }
+  .tier-badge {
+    display: inline-flex; padding: 3px 12px; border-radius: 12px;
+    font-size: 11px; font-weight: 700; margin-left: 8px;
+  }
+  .tb-red { background: rgba(192,64,64,0.08); color: var(--crimson); }
+  .tb-blue { background: rgba(74,143,214,0.08); color: var(--blue); }
+  .tb-green { background: rgba(45,159,111,0.08); color: var(--green); }
+  .tb-gray { background: rgba(85,85,85,0.08); color: #555555; }
+
+  .res-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .res-card {
+    background: rgba(0,0,0,0.02); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; transition: border-color 0.2s;
+  }
+  .res-card:hover { border-color: rgba(192,64,64,0.25); }
+  .res-card img {
+    width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;
+    border-bottom: 1px solid var(--border); cursor: zoom-in;
+  }
+  .res-card-body { padding: 14px 16px; }
+  .res-card-body h4 {
+    font-size: 14px; font-weight: 700; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .res-card-body p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .rc-tag {
+    display: inline-flex; padding: 1px 8px; border-radius: 4px;
+    font-size: 10px; font-weight: 700;
+  }
+  .rc-tag-rt { background: rgba(192,64,64,0.08); color: #C04040; }
+  .rc-tag-bt { background: rgba(74,143,214,0.08); color: #4A8FD6; }
+  .rc-tag-gt { background: rgba(45,159,111,0.08); color: #2D9F6F; }
+  .rc-tag-mt { background: rgba(85,85,85,0.08); color: #555555; }
+
+  /* ===== Mechanism Flow ===== */
+  .mech-flow {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .mech-block {
+    background: rgba(0,0,0,0.02); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px; position: relative; overflow: hidden;
+  }
+  .mech-block::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .mech-block.mb-blue::before { background: var(--blue); }
+  .mech-block.mb-gold::before { background: var(--gold); }
+  .mech-block.mb-green::before { background: var(--green); }
+  .mech-block h4 {
+    font-size: 17px; font-weight: 700; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .price-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 14px; border-radius: 6px; font-weight: 700; font-size: 14px;
+  }
+  .pt-green { background: rgba(45,159,111,0.10); color: #2D9F6F; }
+  .pt-blue { background: rgba(74,143,214,0.10); color: #4A8FD6; }
+  .pt-gold { background: rgba(200,149,46,0.10); color: #C8952E; }
+  .pt-orange { background: rgba(212,133,58,0.10); color: #D4853A; }
+  .pt-red { background: rgba(192,64,64,0.10); color: #C04040; }
+
+  .kv-row {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 7px 0; font-size: 14px;
+  }
+  .kv-label { min-width: 100px; color: var(--blue); font-weight: 600; font-size: 13px; }
+  .kv-value { color: var(--text); font-weight: 600; }
+  .kv-note { font-size: 12px; color: var(--muted2); margin-left: 4px; }
+
+  /* ===== Price Ladder ===== */
+  .price-ladder { display: flex; flex-direction: column; gap: 12px; }
+  .price-tier {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; background: rgba(0,0,0,0.02);
+    border: 1px solid var(--border); border-radius: 10px;
+    position: relative; overflow: hidden;
+  }
+  .price-tier::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .price-tier.pt-low::before { background: var(--green); }
+  .price-tier.pt-mid::before { background: var(--blue); }
+  .price-tier.pt-high::before { background: var(--orange); }
+  .price-tier.pt-top::before { background: var(--crimson); }
+  .pt-label { min-width: 200px; font-size: 13px; font-weight: 600; color: var(--blue); }
+  .pt-bar-wrap {
+    flex: 1; height: 28px; background: rgba(0,0,0,0.05);
+    border-radius: 6px; overflow: hidden; position: relative;
+  }
+  .pt-bar {
+    height: 100%; border-radius: 6px; display: flex; align-items: center;
+    padding-left: 12px; font-size: 11px; font-weight: 700; color: #1A1A1A;
+    min-width: 50px; white-space: nowrap;
+  }
+  .pt-bar.bar-green { background: linear-gradient(90deg, rgba(45,159,111,0.25), rgba(45,159,111,0.45)); }
+  .pt-bar.bar-blue { background: linear-gradient(90deg, rgba(74,143,214,0.25), rgba(74,143,214,0.45)); }
+  .pt-bar.bar-orange { background: linear-gradient(90deg, rgba(212,133,58,0.25), rgba(212,133,58,0.45)); }
+  .pt-bar.bar-red { background: linear-gradient(90deg, rgba(192,64,64,0.25), rgba(192,64,64,0.45)); }
+  .pt-price { min-width: 100px; text-align: right; font-size: 18px; font-weight: 800; }
+  .pt-price.pv-green { color: var(--green); }
+  .pt-price.pv-blue { color: var(--blue); }
+  .pt-price.pv-orange { color: var(--orange); }
+  .pt-price.pv-red { color: var(--crimson); }
+
+  /* ===== Welfare Cards ===== */
+  .welfare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .welfare-card {
+    background: rgba(45,159,111,0.06); border: 1px solid rgba(45,159,111,0.20);
+    border-radius: 12px; padding: 20px; display: flex; gap: 16px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .welfare-card:hover { border-color: rgba(45,159,111,0.35); }
+  .wc-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .wc-body { flex: 1; }
+  .wc-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .wc-cond { font-size: 12px; color: var(--green); margin-bottom: 6px; }
+  .wc-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .wc-img { width: 80px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
+
+  /* ===== Summary ===== */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(192,64,64,0.05), rgba(212,133,58,0.05));
+    border: 1px solid rgba(192,64,64,0.15); border-radius: 14px; padding: 28px;
+  }
+  .summary-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--crimson); }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .summary-item { padding: 18px; background: rgba(0,0,0,0.03); border-radius: 10px; border: 1px solid var(--border); }
+  .si-label { font-size: 12px; color: var(--crimson); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .si-text { font-size: 13.5px; line-height: 1.75; }
+
+  /* ===== Player Feedback ===== */
+  .feedback-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  .feedback-table thead th {
+    padding: 12px 16px; font-size: 13px; font-weight: 700;
+    border-bottom: 2px solid var(--border2); text-align: left;
+  }
+  .feedback-table thead th:first-child { width: 130px; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; }
+  .feedback-table thead th.fb-pos { color: var(--green); }
+  .feedback-table thead th.fb-neg { color: var(--crimson); }
+  .feedback-table tbody td {
+    padding: 14px 16px; border-bottom: 1px solid rgba(0,0,0,0.06); vertical-align: top; line-height: 1.65;
+  }
+  .feedback-table tbody tr:last-child td { border-bottom: none; }
+  .feedback-table tbody tr:hover { background: rgba(0,0,0,0.03); }
+  .feedback-table .fb-dim { font-weight: 700; color: var(--text); white-space: nowrap; }
+  .feedback-table .fb-pos-text { color: #2D9F6F; }
+  .feedback-table .fb-neg-text { color: #C04040; }
+
+  /* ===== Note / Calc Box ===== */
+  .note-box {
+    margin-top: 24px; padding: 16px 20px;
+    background: rgba(139,107,174,0.06); border: 1px solid rgba(139,107,174,0.18);
+    border-radius: 10px; font-size: 13px; color: var(--muted); line-height: 1.8;
+  }
+  .note-box strong { color: var(--purple); }
+  .calc-box {
+    margin-top: 16px; padding: 18px 22px;
+    background: rgba(74,143,214,0.06); border: 1px solid rgba(74,143,214,0.18);
+    border-radius: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.9;
+  }
+  .calc-box strong { color: var(--blue); }
+
+  /* ===== Section Image ===== */
+  .sec-img {
+    width: 100%; border-radius: 10px; border: 1px solid var(--border);
+    margin: 10px 0 4px; display: block; object-fit: cover;
+    cursor: zoom-in; transition: border-color 0.2s;
+  }
+  .sec-img:hover { border-color: var(--border2); box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .img-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0;
+  }
+  .img-row .sec-img { margin: 0; }
+  .img-caption {
+    font-size: 11px; color: var(--muted); text-align: center;
+    margin-top: 4px; margin-bottom: 8px;
+  }
+
+  /* ===== Res List (带图片的资源列表) ===== */
+  .res-list { display: flex; flex-direction: column; gap: 0; }
+  .res-list-header {
+    display: grid; grid-template-columns: 56px 1fr 90px 90px 1fr 120px;
+    gap: 12px; align-items: center; padding: 10px 16px;
+    font-size: 12px; font-weight: 700; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border2);
+  }
+  .res-list-row {
+    display: grid; grid-template-columns: 56px 1fr 90px 90px 1fr 120px;
+    gap: 12px; align-items: center; padding: 12px 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: background 0.15s;
+  }
+  .res-list-row:hover { background: rgba(0,0,0,0.03); }
+  .res-list-row:last-child { border-bottom: none; }
+  .res-list-row .rl-thumb {
+    width: 56px; height: 42px; border-radius: 6px; object-fit: cover;
+    border: 1px solid var(--border); cursor: zoom-in;
+  }
+  .res-list-row .rl-name { font-weight: 700; font-size: 14px; }
+  .res-list-row .rl-name .item-sub { font-size: 12px; color: var(--muted); margin-left: 4px; }
+  .res-list-row .rl-type { font-size: 13px; color: var(--blue); }
+  .res-list-row .rl-method { font-size: 13px; color: var(--green); }
+  .res-list-row .rl-price { font-size: 14px; font-weight: 700; text-align: right; }
+  .res-list-group {
+    grid-column: 1 / -1; padding: 10px 16px;
+    font-weight: 700; font-size: 12px; letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  /* ===== Section Divider ===== */
+  .section-divider {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    margin: 24px 0;
+  }
+
+  /* ===== TOC ===== */
+  .toc {
+    margin-bottom: 40px; padding: 24px 32px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .toc-title {
+    font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--blue);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toc-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: 10px;
+    background: rgba(0,0,0,0.02); border: 1px solid var(--border);
+    text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .toc-item:hover { border-color: var(--border2); background: rgba(0,0,0,0.04); }
+  .toc-num {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; flex-shrink: 0;
+  }
+  .toc-num.tn-red { background: rgba(192,64,64,0.10); color: var(--crimson); }
+  .toc-num.tn-gold { background: rgba(200,149,46,0.10); color: var(--gold); }
+  .toc-num.tn-green { background: rgba(45,159,111,0.10); color: var(--green); }
+  .toc-num.tn-orange { background: rgba(212,133,58,0.10); color: var(--orange); }
+  .toc-num.tn-purple { background: rgba(139,107,174,0.10); color: var(--purple); }
+  .toc-num.tn-blue { background: rgba(74,143,214,0.10); color: var(--blue); }
+
+  /* ===== Guide / 导览卡片 ===== */
+  .guide {
+    margin-bottom: 40px; padding: 28px 32px;
+    background: linear-gradient(135deg, rgba(192,64,64,0.05), rgba(74,143,214,0.05));
+    border: 1px solid var(--border); border-radius: 14px;
+  }
+  .guide-title {
+    font-size: 16px; font-weight: 700; margin-bottom: 20px; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .guide-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  .guide-item {
+    display: flex; gap: 14px; padding: 16px 18px;
+    background: rgba(0,0,0,0.02); border: 1px solid var(--border);
+    border-radius: 10px; text-decoration: none; transition: all 0.2s;
+  }
+  .guide-item:hover { border-color: var(--border2); background: rgba(0,0,0,0.04); }
+  .guide-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .guide-body { flex: 1; }
+  .guide-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .guide-body p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== Conclusion Banner ===== */
+  .conclusion-banner {
+    margin-bottom: 40px; padding: 32px 36px;
+    background: linear-gradient(135deg, rgba(192,64,64,0.06) 0%, rgba(212,133,58,0.06) 50%, rgba(74,143,214,0.04) 100%);
+    border: 1px solid rgba(192,64,64,0.18); border-radius: 16px;
+    position: relative; overflow: hidden;
+  }
+  .conclusion-banner::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--crimson), var(--amber), var(--blue));
+  }
+  .conclusion-banner h2 {
+    font-size: 20px; font-weight: 800; margin-bottom: 18px; color: var(--text);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .conclusion-banner .cb-core {
+    font-size: 16px; font-weight: 700; margin-bottom: 16px;
+    color: var(--gold); line-height: 1.6;
+  }
+  .conclusion-banner .cb-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .cb-card {
+    padding: 18px; background: rgba(0,0,0,0.03); border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .cb-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .cb-card p { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+  /* ===== Sidebar Nav ===== */
+  .sidebar-nav {
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    z-index: 1000; display: flex; align-items: stretch;
+  }
+  .sidebar-toggle {
+    width: 32px; min-height: 36px; border-radius: 0 8px 8px 0;
+    background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-left: none;
+    color: var(--muted2); font-size: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s; backdrop-filter: blur(8px);
+  }
+  .sidebar-toggle:hover { background: var(--card2); color: var(--text); }
+  .sidebar-panel {
+    background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-left: none;
+    border-radius: 0 12px 12px 0; padding: 14px 12px;
+    width: 180px; transition: all 0.3s cubic-bezier(.4,0,.2,1);
+    box-shadow: 4px 0 16px rgba(0,0,0,0.08);
+    backdrop-filter: blur(12px);
+  }
+  .sidebar-panel.collapsed {
+    width: 0; padding: 14px 0; overflow: hidden; opacity: 0; pointer-events: none;
+  }
+  .sidebar-panel .sp-title {
+    font-size: 10px; font-weight: 700; color: var(--crimson);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;
+    padding-left: 4px;
+  }
+  .sidebar-panel .sp-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 8px; border-radius: 6px;
+    text-decoration: none; color: var(--text); font-size: 12.5px; font-weight: 600;
+    transition: all 0.2s; margin-bottom: 1px; white-space: nowrap;
+  }
+  .sidebar-panel .sp-link:hover { background: rgba(0,0,0,0.05); color: var(--text); }
+  .sidebar-panel .sp-link.active { background: rgba(192,64,64,0.10); color: var(--text); }
+  .sidebar-panel .sp-dot {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; transition: all 0.25s;
+  }
+  .sidebar-panel .sp-link.active .sp-dot { box-shadow: 0 0 6px currentColor; transform: scale(1.4); }
+  .sp-dot.sd-red { background: var(--crimson); }
+  .sp-dot.sd-gold { background: var(--gold); }
+  .sp-dot.sd-green { background: var(--green); }
+  .sp-dot.sd-orange { background: var(--orange); }
+  .sp-dot.sd-purple { background: var(--purple); }
+  .sp-dot.sd-blue { background: var(--blue); }
+  .sp-num {
+    width: 18px; height: 18px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; flex-shrink: 0;
+  }
+  .sp-num.sn-red { background: rgba(192,64,64,0.10); color: #C04040; }
+  .sp-num.sn-gold { background: rgba(200,149,46,0.10); color: #C8952E; }
+  .sp-num.sn-green { background: rgba(45,159,111,0.10); color: #2D9F6F; }
+  .sp-num.sn-orange { background: rgba(212,133,58,0.10); color: #D4853A; }
+  .sp-num.sn-purple { background: rgba(139,107,174,0.10); color: #8B6BAE; }
+  .sp-num.sn-blue { background: rgba(74,143,214,0.10); color: #4A8FD6; }
+
+  /* ===== Content Grid ===== */
+  .content-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .content-card {
+    background: rgba(0,0,0,0.02); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; transition: border-color 0.2s;
+  }
+  .content-card:hover { border-color: rgba(192,64,64,0.25); }
+  .content-card h3 {
+    font-size: 15px; font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .content-card.full { grid-column: 1 / -1; }
+  .cc-badge {
+    display: inline-flex; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 700;
+  }
+  .badge-hot { background: rgba(212,133,58,0.10); color: #D4853A; }
+  .badge-pay { background: rgba(200,149,46,0.10); color: #C8952E; }
+  .badge-new { background: rgba(192,64,64,0.10); color: #C04040; }
+  .badge-free { background: rgba(45,159,111,0.10); color: #2D9F6F; }
+  .content-card ul { list-style: none; }
+  .content-card ul li {
+    font-size: 14px; color: var(--text); padding: 5px 0 5px 20px; position: relative;
+  }
+  .content-card ul li::before {
+    content: ''; position: absolute; left: 0; top: 12px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--border2); border: none;
+  }
+  .content-card ul li.hl::before { background: var(--crimson); }
+  .content-card ul li.hl-b::before { background: var(--blue); }
+  .content-card ul li.hl-g::before { background: var(--green); }
+
+  /* ===== Split Grid ===== */
+  .split-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .split-col {
+    background: rgba(0,0,0,0.02); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; position: relative; overflow: hidden;
+  }
+  .split-col::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .split-col.sc-gold::before { background: var(--gold); }
+  .split-col.sc-green::before { background: var(--green); }
+  .split-col h3 {
+    font-size: 18px; font-weight: 700; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .split-item {
+    display: flex; gap: 14px; padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .split-item:last-child { border-bottom: none; }
+  .split-item img {
+    width: 88px; height: 66px; object-fit: cover; border-radius: 6px;
+    border: 1px solid var(--border); flex-shrink: 0; cursor: zoom-in;
+  }
+  .split-item-body { flex: 1; }
+  .split-item-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .split-item-body p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== Funnel ===== */
+  .funnel-wrap { display: flex; flex-direction: column; gap: 6px; max-width: 780px; margin: 0 auto; }
+  .funnel-row { display: flex; align-items: center; gap: 16px; }
+  .funnel-label { min-width: 90px; text-align: right; font-size: 13px; font-weight: 600; color: var(--blue); }
+  .funnel-bar-wrap { flex: 1; }
+  .funnel-bar {
+    height: 46px; border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 13px; font-weight: 700;
+  }
+  .funnel-bar.fb-green { background: rgba(45,159,111,0.12); color: #2D9F6F; border: 1px solid rgba(45,159,111,0.25); }
+  .funnel-bar.fb-blue { background: rgba(74,143,214,0.12); color: #4A8FD6; border: 1px solid rgba(74,143,214,0.25); }
+  .funnel-bar.fb-orange { background: rgba(212,133,58,0.12); color: #D4853A; border: 1px solid rgba(212,133,58,0.25); }
+  .funnel-bar.fb-red { background: rgba(192,64,64,0.12); color: #C04040; border: 1px solid rgba(192,64,64,0.25); }
+
+  /* ===== Lightbox ===== */
+  .lightbox-overlay {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.75); align-items: center; justify-content: center;
+    cursor: zoom-out;
+  }
+  .lightbox-overlay.active { display: flex; }
+  .lightbox-overlay img {
+    max-width: 94vw; max-height: 92vh; border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+  }
+
+  @media (max-width: 900px) {
+    .sidebar-nav { display: none; }
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    .content-grid { grid-template-columns: 1fr; }
+    .welfare-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .img-row { grid-template-columns: 1fr; }
+    .split-grid { grid-template-columns: 1fr; }
+    .res-grid { grid-template-columns: 1fr; }
+    .conclusion-banner .cb-grid { grid-template-columns: 1fr; }
+    .mech-block .kv-grid { grid-template-columns: 1fr !important; }
+    .guide-grid { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: repeat(2, 1fr); }
+    .insight-grid { grid-template-columns: 1fr !important; }
+  }
+
+  /* === 舆情板块样式 === */
+  .sentiment-bar { display:flex; height:28px; border-radius:6px; overflow:hidden; margin:10px 0 6px; font-size:12px; font-weight:700; }
+  .sentiment-bar .sb-neg  { background:var(--crimson); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .sentiment-bar .sb-wneg { background:#C87A50; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .sentiment-bar .sb-neu  { background:#8A8580; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .sentiment-bar .sb-pos  { background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .sentiment-legend { display:flex; gap:16px; font-size:12px; color:var(--text); margin-bottom:16px; }
+  .sentiment-legend span::before { content:''; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+  .sentiment-legend .sl-neg::before  { background:var(--crimson); }
+  .sentiment-legend .sl-wneg::before { background:#C87A50; }
+  .sentiment-legend .sl-neu::before  { background:#8A8580; }
+  .sentiment-legend .sl-pos::before  { background:var(--green); }
+
+  .hotquote-list { list-style:none; padding:0; margin:0; }
+  .hotquote-list li { padding:10px 14px; border-left:3px solid var(--crimson); margin-bottom:8px; background:rgba(192,64,64,0.04); border-radius:0 6px 6px 0; font-size:13.5px; line-height:1.6; color: var(--text); }
+  .hotquote-list li .hq-rank { display:inline-block; width:22px; height:22px; line-height:22px; text-align:center; border-radius:4px; background:var(--crimson); color:#fff; font-size:11px; font-weight:700; margin-right:8px; }
+  .hotquote-list li .hq-rank.r2 { background:var(--orange); }
+  .hotquote-list li .hq-rank.r3 { background:var(--gold); color:#fff; }
+  .hotquote-list li .hq-meta { color:var(--blue); font-size:12px; margin-left:6px; }
+  .hotquote-list li .hq-tag { display:inline-block; padding:1px 7px; border-radius:3px; font-size:11px; margin-left:6px; background:rgba(0,0,0,0.05); color:var(--text); }
+
+  .insight-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:12px; margin-top:12px; }
+  .insight-card { padding:14px 16px; border-radius:8px; border:1px solid rgba(0,0,0,0.08); }
+  .insight-card.ic-red   { background:rgba(192,64,64,0.05); border-color:rgba(192,64,64,0.18); }
+  .insight-card.ic-amber { background:rgba(200,144,48,0.05); border-color:rgba(200,144,48,0.18); }
+  .insight-card.ic-blue  { background:rgba(74,143,214,0.05); border-color:rgba(74,143,214,0.18); }
+  .insight-card.ic-green { background:rgba(45,159,111,0.05); border-color:rgba(45,159,111,0.18); }
+  .insight-card h4 { margin:0 0 6px; font-size:14px; }
+  .insight-card p  { margin:0; font-size:13px; color:var(--text); line-height:1.6; }
+
+  .fb-expand-row td { padding:0 !important; }
+  .fb-detail-toggle { cursor:pointer; color:var(--blue); font-size:12px; user-select:none; }
+  .fb-detail-toggle:hover { text-decoration:underline; }
+  .fb-detail-content { display:none; padding:6px 0 2px; font-size:12.5px; line-height:1.7; color:var(--text); }
+  .fb-detail-content.open { display:block; }
+</style>
+</head>
+<body>
+
+<!-- ===== Sidebar Nav ===== -->
+<div class="sidebar-nav" id="sidebarNav">
+  <div class="sidebar-panel collapsed" id="sidebarPanel">
+    <div class="sp-title">导航</div>
+    <a class="sp-link active" href="#sec0" data-sec="sec0">
+      <span class="sp-num sn-red">0</span>全局导览
+    </a>
+    <a class="sp-link" href="#sec1" data-sec="sec1">
+      <span class="sp-num sn-red">1</span>核心联动资源
+    </a>
+    <a class="sp-link" href="#sec2" data-sec="sec2">
+      <span class="sp-num sn-gold">2</span>玩法联动内容
+    </a>
+    <a class="sp-link" href="#sec3" data-sec="sec3">
+      <span class="sp-num sn-orange">3</span>怎么卖的
+    </a>
+    <a class="sp-link" href="#sec4" data-sec="sec4">
+      <span class="sp-num sn-green">4</span>怎么送的
+    </a>
+    <a class="sp-link" href="#sec5" data-sec="sec5">
+      <span class="sp-num sn-gold">5</span>商业化总结
+    </a>
+    <a class="sp-link" href="#sec6" data-sec="sec6">
+      <span class="sp-num sn-purple">6</span>玩家舆论
+    </a>
+  </div>
+  <button class="sidebar-toggle" id="sidebarToggle" title="展开导航">☰</button>
+</div>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <h1>CFM × 灵笼联动</h1>
+  <div class="subtitle">商业化拆解 — 导览 / 资源 / 玩法 / 卖 / 送 / 舆论</div>
+  <div class="meta">
+    <span><div class="dot" style="background:var(--crimson)"></div>版本「腥荭之潮」</span>
+    <span><div class="dot" style="background:var(--blue)"></div>2026.5.21 上线</span>
+    <span><div class="dot" style="background:var(--gold)"></div>联动IP：《灵笼》</span>
+    <span><div class="dot" style="background:var(--green)"></div>活动期：5.21 — 约6月底</span>
+  </div>
+  <div class="tag-row">
+    <span class="tag tag-red">生化模式重构</span>
+    <span class="tag tag-blue">双夺宝池</span>
+    <span class="tag tag-gold">白月魁角色</span>
+    <span class="tag tag-purple">王者白虎套</span>
+    <span class="tag tag-green">120抽免费</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============================================================ -->
+  <!-- Section 0: 全局导览 — 结论先行                                -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec0">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(192,64,64,0.10);color:var(--crimson)">🎯</div>
+      全局导览 — 结论先行
+    </div>
+
+    <!-- 三列总结：做了啥 / 卖多少 / 送什么 -->
+    <div style="margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div style="background:rgba(192,64,64,0.05);border:1px solid rgba(192,64,64,0.15);border-radius:12px;padding:22px;">
+        <h4 style="color:var(--crimson);font-size:14px;margin-bottom:10px;">🎯 核心资源做了啥</h4>
+        <ul style="list-style:none;padding:0;margin:0;font-size:13px;color:var(--text);line-height:2;">
+          <li><b style="color:var(--text)">角色</b>：白月魁封装成<b style="color:var(--crimson)">双形态</b>角色</li>
+          <li><b style="color:var(--text)">武器</b>：铺了<b style="color:var(--blue)">破晓线</b>（HK416-破晓/撕裂者/变形双斩）和首发的<b style="color:var(--gold)">王者白虎套装</b>+白月魁万化皮肤线</li>
+          <li><b style="color:var(--text)">地图</b>：做了联动地图玛娜禁区</li>
+        </ul>
+      </div>
+      <div style="background:rgba(200,149,46,0.05);border:1px solid rgba(200,149,46,0.15);border-radius:12px;padding:22px;">
+        <h4 style="color:var(--gold);font-size:14px;margin-bottom:10px;">💰 卖多少钱（商业化总价）</h4>
+        <ul style="list-style:none;padding:0;margin:0;font-size:13px;color:var(--text);line-height:2;">
+          <li>白月魁本体/白虎套装/万化皮肤均价一个 <b style="color:var(--gold)">¥800~900</b></li>
+          <li>全部买下 <b style="color:var(--gold)">¥3,000~4,000</b></li>
+        </ul>
+      </div>
+      <div style="background:rgba(45,159,111,0.05);border:1px solid rgba(45,159,111,0.15);border-radius:12px;padding:22px;">
+        <h4 style="color:var(--green);font-size:14px;margin-bottom:10px;">🎁 活跃送了什么</h4>
+        <ul style="list-style:none;padding:0;margin:0;font-size:13px;color:var(--text);line-height:2;">
+          <li>联动限定角色 ×1</li>
+          <li>100觉醒石 ≈ <b style="color:var(--green)">¥500</b></li>
+          <li>120抽破晓夺宝 ≈ <b style="color:var(--green)">¥700</b></li>
+          <li>500钻石 ≈ <b style="color:var(--green)">¥50</b></li>
+          <li>3个王者之骰 ≈ <b style="color:var(--green)">¥73</b></li>
+          <li style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(45,159,111,0.15);">总共 ≈ <b style="color:var(--green);font-size:15px;">¥1,423</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="conclusion-banner" style="margin-top:0">
+      <h2>CFM灵笼联动的商业化核心：免费「入门」，付费「美且强」</h2>
+
+      <div class="cb-grid">
+        <div class="cb-card">
+          <h4 style="color:var(--crimson)">🔴 纯付费层 · 灵笼夺宝</h4>
+          <p>白月魁角色500币≈¥830 / 王者白虎全套皮肤520~1188币≈¥860~¥1,950 / 折扣礼包888~1188币。CFM币6元/抽，深付费，价格带¥6~¥3,800+</p>
+        </div>
+        <div class="cb-card">
+          <h4 style="color:var(--blue)">🔵 半活跃半付费层 · 破晓夺宝</h4>
+          <p>HK416-破晓/撕裂者T97型/变形双斩。钻石池，完成任务领120抽=80%保底。活跃玩家≈¥170毕业，非活跃≈¥860</p>
+        </div>
+        <div class="cb-card">
+          <h4 style="color:var(--green)">🟢 纯免费层 · 活跃/全量</h4>
+          <p>荷光者角色+100觉醒石（登录6天+5局排位） / 破晓120连抽 / 500钻+3骰 / 新地图玛娜禁区 / 生化灵笼模式</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NZM启示 -->
+    <div style="margin-top:24px;background:rgba(139,107,174,0.05);border:1px solid rgba(139,107,174,0.18);border-radius:14px;padding:28px 32px;">
+      <h3 style="font-size:17px;font-weight:800;color:var(--purple);margin-bottom:18px;display:flex;align-items:center;gap:8px;">💡 对NZM的启示</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div style="background:rgba(255,255,255,0.6);border-radius:10px;padding:18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;">启示一</div>
+          <p style="font-size:13px;color:var(--text);line-height:1.8;margin:0;">白发白月魁的局限性（不能拿枪，只能在特定模式使用）会引起玩家负面情绪，我们需要保证角色在核心玩法的展示空间——<b>近战天赋</b>。</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.6);border-radius:10px;padding:18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;">启示二</div>
+          <p style="font-size:13px;color:var(--text);line-height:1.8;margin:0;">同时临渊者机甲仍然承担一定的商业化功能，其在玩法内的展示也需要保证——<b>局内玩法大招清屏</b>（可能被取消）。</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.6);border-radius:10px;padding:18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;">启示三</div>
+          <p style="font-size:13px;color:var(--text);line-height:1.8;margin:0;">典藏冥河的强度必须保证，联动期间的修改数值很容易引起玩家负面情绪。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Section 1: 核心联动资源一览                                    -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec1">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(192,64,64,0.10);color:var(--crimson)">🎮</div>
+      一、核心联动资源一览
+    </div>
+
+    <!-- 本节结论 -->
+    <div class="calc-box" style="margin-bottom:20px;border-color:rgba(192,64,64,0.15)">
+      <strong style="color:var(--crimson)">本节结论</strong>：联动资源分三层——纯付费层（灵笼夺宝池，白月魁角色+王者白虎全套+白月魁皮肤+白月天投掷物套，¥830~¥3,800+），半活跃半付费层（破晓夺宝池，3把联动武器，活跃≈¥170/非活跃≈¥860），纯免费层（荷光者角色+地图+模式，零氪）。核心IP角色白月魁锁定付费，联动武器半活跃半付费降低门槛，免费层确保全量参与。
+    </div>
+
+    <!-- 完整资源表格 -->
+    <div class="sub-title">联动资源全表</div>
+    <div class="res-list">
+      <div class="res-list-header">
+        <span>图</span><span>资源名称</span><span>类型</span><span>品阶</span><span>投放方式</span><span style="text-align:right">价格</span>
+      </div>
+
+      <!-- 纯付费层 -->
+      <div class="res-list-group" style="color:var(--crimson);background:rgba(192,64,64,0.04)">🔴 纯付费 · 灵笼夺宝池</div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-01.jpg" alt="白月魁">
+        <span class="rl-name">白月魁</span>
+        <span class="rl-type">角色 · 三防</span>
+        <span><span class="pill pill-purple">联动限定</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖/500兑换币兑换）</span>
+        <span class="rl-price" style="color:var(--orange)">500币 ≈ ¥830</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-02.jpg" alt="王者白虎">
+        <span class="rl-name">王者白虎 <span class="item-sub">返场</span></span>
+        <span class="rl-type">主武器</span>
+        <span><span class="pill pill-red">王者级</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖，无保底）</span>
+        <span class="rl-price" style="color:var(--orange)">抽奖获取（纯付费）</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-03.jpg" alt="COP357-王者白虎">
+        <span class="rl-name">COP 357-王者白虎</span>
+        <span class="rl-type">副武器</span>
+        <span><span class="pill pill-red">王者级</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖/544兑换币礼包）</span>
+        <span class="rl-price" style="color:var(--orange)">544币 ≈ ¥900</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-04.jpg" alt="唐刀-王者白虎">
+        <span class="rl-name">唐刀-王者白虎</span>
+        <span class="rl-type">近战武器</span>
+        <span><span class="pill pill-red">王者级</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖/594兑换币礼包）</span>
+        <span class="rl-price" style="color:var(--orange)">594币 ≈ ¥980</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-05.jpg" alt="王者白虎-白月魁">
+        <span class="rl-name">王者白虎-白月魁</span>
+        <span class="rl-type">主武皮肤</span>
+        <span><span class="pill pill-red">万化皮肤</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖/520兑换币兑换）</span>
+        <span class="rl-price" style="color:var(--orange)">520币 ≈ ¥860</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-06.jpg" alt="COP357-王者白虎-白月魁">
+        <span class="rl-name">COP 357-王者白虎-白月魁</span>
+        <span class="rl-type">副武皮肤</span>
+        <span><span class="pill pill-red">万化皮肤</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖/520币/1088币礼包）</span>
+        <span class="rl-price" style="color:var(--orange)">单换520币≈¥860 / 礼包1088币≈¥1,790</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-07.jpg" alt="唐刀-王者白虎-白月魁">
+        <span class="rl-name">唐刀-王者白虎-白月魁</span>
+        <span class="rl-type">近战皮肤</span>
+        <span><span class="pill pill-red">万化皮肤</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖/520币/1188币礼包）</span>
+        <span class="rl-price" style="color:var(--orange)">单换520币≈¥860 / 礼包1188币≈¥1,950</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-08.jpg" alt="投掷物-白月天">
+        <span class="rl-name">投掷物套装-白月天</span>
+        <span class="rl-type">道具皮肤</span>
+        <span><span class="pill pill-purple">联动限定</span></span>
+        <span class="rl-method">灵笼夺宝（抽奖/80灵笼兑换币兑换）</span>
+        <span class="rl-price" style="color:var(--orange)">80币 ≈ ¥132</span>
+      </div>
+
+
+
+      <!-- 半活跃半付费层 -->
+      <div class="res-list-group" style="color:var(--blue);background:rgba(74,143,214,0.04)">🔵 半活跃半付费 · 破晓夺宝池</div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-09.jpg" alt="HK416-破晓">
+        <span class="rl-name">HK416-破晓</span>
+        <span class="rl-type">主武器</span>
+        <span><span class="pill pill-mix">英雄级-联动限定</span></span>
+        <span class="rl-method">破晓夺宝池（钻石）</span>
+        <span class="rl-price"><span style="color:var(--green)">活跃≈¥170</span> / <span style="color:var(--orange)">非活跃≈¥860</span></span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-10.jpg" alt="撕裂者T97型">
+        <span class="rl-name">撕裂者T97型</span>
+        <span class="rl-type">副武器</span>
+        <span><span class="pill pill-red">王者级</span></span>
+        <span class="rl-method">破晓夺宝池（钻石）</span>
+        <span class="rl-price"><span style="color:var(--green)">活跃≈¥170</span> / <span style="color:var(--orange)">非活跃≈¥860</span></span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-11.jpg" alt="变形双斩">
+        <span class="rl-name">变形双斩</span>
+        <span class="rl-type">近战武器</span>
+        <span><span class="pill pill-purple">联动限定</span></span>
+        <span class="rl-method">破晓夺宝池（钻石）</span>
+        <span class="rl-price"><span style="color:var(--green)">活跃≈¥170</span> / <span style="color:var(--orange)">非活跃≈¥860</span></span>
+      </div>
+
+      <!-- 纯免费层 -->
+      <div class="res-list-group" style="color:var(--green);background:rgba(45,159,111,0.04)">🟢 纯免费 · 活跃/全量</div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-12.jpg" alt="荷光者">
+        <span class="rl-name">荷光者（+荷光者-X）</span>
+        <span class="rl-type">角色</span>
+        <span><span class="pill pill-purple">联动限定</span></span>
+        <span class="rl-method">光涤吾魂活动 · 登录6天+5局排位</span>
+        <span class="rl-price" style="color:var(--green)">免费</span>
+      </div>
+
+      <div class="res-list-row">
+        <div style="width:56px;height:42px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(0,0,0,0.02)">👹</div>
+        <span class="rl-name">噬极兽</span>
+        <span class="rl-type">NPC</span>
+        <span style="color:var(--text);font-size:12px">—</span>
+        <span class="rl-method">生化战场幽灵方</span>
+        <span class="rl-price" style="color:var(--green)">免费（全量玩家）</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-13.jpg" alt="玛娜禁区">
+        <span class="rl-name">新地图「玛娜禁区」</span>
+        <span class="rl-type">地图</span>
+        <span style="color:var(--text);font-size:12px">—</span>
+        <span class="rl-method">生化灵笼模式专属</span>
+        <span class="rl-price" style="color:var(--green)">免费（全量玩家）</span>
+      </div>
+
+      <div class="res-list-row">
+        <img class="rl-thumb" src="assets/images/cfm/cfm-14.jpg" alt="周边道具">
+        <span class="rl-name">周边道具</span>
+        <span class="rl-type">挂饰/印花/喷漆/玩偶</span>
+        <span style="color:var(--text);font-size:12px">—</span>
+        <span class="rl-method">灵笼夺宝奖池</span>
+        <span class="rl-price" style="color:var(--orange)">抽奖附赠</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+    <!-- ============================================================ -->
+  <!-- Section 1b: 核心联动资源全览（卡片式，源自a版）                -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec1b">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(192,64,64,0.10);color:var(--crimson)">🎮</div>
+      核心联动资源全览
+      <span style="margin-left:auto;font-size:12px;color:var(--text);font-weight:400">按类型分：角色 / 武器本体 / 武器皮肤 / 其他</span>
+    </div>
+
+    <!-- 联动资源结构总结 -->
+    <div class="summary-box" style="margin-top:16px;margin-bottom:20px;">
+      <h3 style="font-size:15px;margin-bottom:10px;">联动资源结构总结</h3>
+      <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0;">CFM × 灵笼联动采用「付费 + 半付费 + 免费」三层漏斗——<b style="color:var(--gold)">灵笼夺宝池</b>（CFM币，6元/抽）面向高付费用户，含白月魁三防角色 + 王者白虎全套皮肤；<b style="color:var(--blue)">破晓夺宝池</b>（钻石，完成任务最高120抽免费）面向中低付费 + 活跃用户，含HK416-破晓等联动武器；<b style="color:var(--green)">荷光者角色 + 100觉醒石</b>通过登录6天 + 5局排位免费获取；新地图「玛娜禁区」+ 生化灵笼模式全量玩家免费体验。核心IP角色白月魁锁定付费，荷光者作为免费福利降低参与门槛，双池设计实现用户全覆盖。</p>
+    </div>
+
+    <!-- ===== 角色 ===== -->
+    <div class="tier-section tier-red">
+      <div class="tier-header">
+        <div class="tier-dot td-red"></div>
+        <div class="tier-name">角色类</div>
+        <div class="tier-badge tb-red">高付费 · 灵笼夺宝池</div>
+      </div>
+      <div class="res-grid">
+        <div class="res-card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+            <img src="assets/images/cfm/cfm-15.jpg" alt="白月魁-黑发常态" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px 0 0 0;">
+            <img src="assets/images/cfm/cfm-16.jpg" alt="终极猎手白月魁" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0 8px 0 0;">
+          </div>
+          <div class="res-card-body">
+            <h4>白月魁 <span class="rc-tag rc-tag-rt">角色 · 三防</span> <span class="rc-tag rc-tag-rt" style="background:rgba(74,143,214,0.08);color:#4A8FD6">变身态 · 生化</span></h4>
+            <p><b>首发。</b>三防属性角色（防闪/防雷/防摔），灵笼夺宝获取（抽奖/500兑换币兑换）。常态黑发可持枪；生化模式自动变身超·终极猎手形态（白发+专属唐刀「阿赖耶识」+技能，不能用枪，近战连招+远程剑气+聚怪击退）——两种形态为同一角色的不同模式表现</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">500兑换币（≈¥830）· 抽奖/兑换 · 纯付费</span>
+          </div>
+        </div>
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-17.jpg" alt="荷光者">
+          <div class="res-card-body">
+            <h4>荷光者 (+ 荷光者-X) <span class="rc-tag rc-tag-gt">角色 · 免费</span></h4>
+            <p><b>首发。</b>光涤吾魂活动：登录6天+5局排位<b>免费送</b>，附赠100觉醒石（角色觉醒材料，消耗100个可将角色觉醒为强化版），零氪金门槛</p>
+          </div>
+        </div>
+        <div class="res-card">
+          <div style="width:100%;aspect-ratio:16/9;background:rgba(0,0,0,0.02);border-radius:8px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)">
+            <span style="color:var(--text);font-size:28px">👾</span>
+          </div>
+          <div class="res-card-body">
+            <h4>噬极兽 <span class="rc-tag rc-tag-mt">NPC · 幽灵方</span></h4>
+            <p><b>首发。</b>灵笼IP经典怪物，作为幽灵方NPC加入生化战场</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 武器本体 ===== -->
+    <div class="tier-section tier-blue">
+      <div class="tier-header">
+        <div class="tier-dot td-blue"></div>
+        <div class="tier-name">武器本体</div>
+        <div class="tier-badge tb-blue">破晓夺宝池 · 灵笼夺宝池</div>
+      </div>
+
+      <!-- 破晓系列武器本体（首发） -->
+      <div class="sub-title st-blue">破晓系列 · 首发联动武器</div>
+      <div class="res-grid" style="margin-bottom:24px">
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-18.jpg" alt="HK416破晓">
+          <div class="res-card-body">
+            <h4>HK416-破晓 <span class="rc-tag rc-tag-bt">主武器 · 首发</span></h4>
+            <p><b>首次亮相。</b>灵笼联动主武器，生化强化属性，废土科幻风格。破晓夺宝池（钻石）获取</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(45,159,111,0.08);color:#2D9F6F;border:1px solid rgba(45,159,111,0.15)">活跃≈¥170</span> <span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">非活跃≈¥860</span>
+          </div>
+        </div>
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-19.jpg" alt="撕裂者T97型">
+          <div class="res-card-body">
+            <h4>撕裂者T97型 <span class="rc-tag rc-tag-bt">副武器 · 首发</span></h4>
+            <p><b>首次亮相。</b>灵笼联动副武器，废土风格设计，专属检视动画与联动特效。破晓夺宝池（钻石）获取</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(45,159,111,0.08);color:#2D9F6F;border:1px solid rgba(45,159,111,0.15)">活跃≈¥170</span> <span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">非活跃≈¥860</span>
+          </div>
+        </div>
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-20.jpg" alt="变形双斩">
+          <div class="res-card-body">
+            <h4>变形双斩 <span class="rc-tag rc-tag-bt">近战 · 首发</span></h4>
+            <p><b>首次亮相。</b>灵笼联动近战武器，双形态切换机制，独特战斗动作与特效。破晓夺宝池（钻石）获取</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(45,159,111,0.08);color:#2D9F6F;border:1px solid rgba(45,159,111,0.15)">活跃≈¥170</span> <span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">非活跃≈¥860</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 王者白虎系列武器本体 -->
+      <div class="sub-title st-gold">王者白虎系列 · 武器本体</div>
+      <div class="res-grid">
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-21.jpg" alt="王者白虎" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px 8px 0 0;">
+          <div class="res-card-body">
+            <h4>王者白虎 <span class="rc-tag rc-tag-mt">主武器 · 返场</span></h4><div style="margin-top:2px;font-size:11px;color:var(--text)">返场武器，预计2025.12已出过</div>
+            <p>王者品质主武器本体。灵笼夺宝抽奖获取（无保底），属返场道具</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">抽奖获取（无保底）· 纯付费</span>
+          </div>
+        </div>
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-22.jpg" alt="COP357王者白虎">
+          <div class="res-card-body">
+            <h4>COP 357-王者白虎 <span class="rc-tag rc-tag-bt">副武器 · 首发</span></h4>
+            <p>王者品质副武器本体。灵笼夺宝获取（抽奖/544兑换币礼包），属首发道具</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">544兑换币（≈¥900）· 抽奖/兑换 · 纯付费</span>
+          </div>
+        </div>
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-23.jpg" alt="唐刀王者白虎">
+          <div class="res-card-body">
+            <h4>唐刀-王者白虎 <span class="rc-tag rc-tag-bt">近战 · 首发</span></h4>
+            <p>王者品质近战武器本体。灵笼夺宝获取（抽奖/594兑换币礼包），属首发道具</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">594兑换币（≈¥980）· 抽奖/兑换 · 纯付费</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 武器皮肤 ===== -->
+    <div class="tier-section tier-gold" style="--tw-color:#ffd700">
+      <style>.tier-gold.tier-section::before{background:linear-gradient(180deg,var(--gold),var(--orange))}</style>
+      <div class="tier-header">
+        <div class="tier-dot" style="background:var(--gold);box-shadow:0 0 8px rgba(200,149,46,0.25)"></div>
+        <div class="tier-name">武器皮肤</div>
+        <div class="tier-badge" style="background:rgba(200,149,46,0.08);color:var(--gold)">灵笼夺宝池 · 万化</div>
+      </div>
+
+      <!-- 白月魁皮肤线 — 武器皮肤 -->
+      <div class="sub-title st-gold">白月魁皮肤线 · 武器皮肤（首发）</div>
+      <div class="res-grid" style="margin-bottom:20px">
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-24.jpg" alt="王者白虎-白月魁">
+          <div class="res-card-body">
+            <h4>王者白虎-白月魁 <span class="rc-tag rc-tag-gt">主武皮肤 · 首发</span></h4>
+            <p>适用武器：王者白虎（主武器）。深红+水晶镂空太空形象，王者白虎×白月魁联名。灵笼夺宝获取（抽奖/520兑换币兑换）</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">520兑换币（≈¥860）· 抽奖/兑换 · 纯付费</span>
+          </div>
+        </div>
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-25.jpg" alt="COP357-王者白虎-白月魁">
+          <div class="res-card-body">
+            <h4>COP 357-王者白虎-白月魁 <span class="rc-tag rc-tag-gt">副武皮肤 · 首发</span></h4>
+            <p>适用武器：COP 357-王者白虎（副武器）。白月魁主题涂装，独特换弹+开火特效。灵笼夺宝获取（抽奖/520兑换币兑换/1088兑换币礼包）</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">单换520币（≈¥860）/ 礼包1088币（≈¥1,790）· 抽奖/兑换 · 纯付费</span>
+          </div>
+        </div>
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-26.jpg" alt="唐刀-王者白虎-白月魁">
+          <div class="res-card-body">
+            <h4>唐刀-王者白虎-白月魁 <span class="rc-tag rc-tag-gt">近战皮肤 · 首发</span></h4>
+            <p>适用武器：唐刀-王者白虎（近战）。白月魁主题设计，独特检视+特效。灵笼夺宝获取（抽奖/520兑换币兑换/1188兑换币礼包）</p><span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;font-size:11px;background:rgba(212,133,58,0.08);color:#D4853A;border:1px solid rgba(212,133,58,0.15)">单换520币（≈¥860）/ 礼包1188币（≈¥1,950）· 抽奖/兑换 · 纯付费</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 白月天皮肤线 — 道具皮肤 -->
+      <div class="sub-title st-gold">白月天皮肤线 · 道具皮肤（首发）</div>
+      <div class="res-grid" style="margin-bottom:20px">
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-27.jpg" alt="投掷物-白月天皮肤线">
+          <div class="res-card-body">
+            <h4>投掷物套装 - 白月天 <span class="rc-tag rc-tag-gt">道具皮肤 · 首发</span></h4>
+            <p>全部投掷物统一白月天皮肤线风格：高爆手雷/闪光弹/烟雾弹/燃烧弹 - 王者白虎。灵笼夺宝获取（抽奖/80灵笼兑换币兑换），含于各礼包</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 其他皮肤线 -->
+      <div class="sub-title st-blue">其他皮肤线</div>
+
+    </div>
+
+    <!-- 其他联动资源 -->
+    <div class="tier-section tier-gray">
+      <div class="tier-header">
+        <div class="tier-dot td-gray"></div>
+        <div class="tier-name">其他资源 — 地图 / 周边</div>
+        <div class="tier-badge tb-gray">玩法 / 外观周边</div>
+      </div>
+      <div class="res-grid">
+        <div class="res-card">
+          <img src="assets/images/cfm/cfm-28.jpg" alt="玛娜禁区地图">
+          <div class="res-card-body">
+            <h4>新地图「玛娜禁区」 <span class="rc-tag rc-tag-mt">地图 · 首发免费</span></h4>
+            <p>还原灵笼末世废土场景，三维立体战斗空间，生化灵笼模式专属地图</p>
+          </div>
+        </div>
+      </div>
+      <div class="sub-title" style="margin-top:20px">周边道具（挂饰 / 印花 / 喷漆 / 抛物线 / 玩偶）</div>
+      <div class="split-grid">
+        <div class="split-col" style="border-left-color: var(--green);">
+          <h3>🏷️ 挂饰</h3>
+          <div class="split-item"><div class="split-item-body"><h4>灵笼挂饰</h4><p>联动主题挂饰</p></div></div>
+          <div class="split-item"><div class="split-item-body"><h4>白月魁玩偶挂饰</h4><p>白月魁形象挂饰</p></div></div>
+          <div class="split-item"><div class="split-item-body"><h4>极域天穹炮台挂饰</h4><p>极域天穹系列挂饰</p></div></div>
+        </div>
+        <div class="split-col" style="border-left-color: var(--blue);">
+          <h3>🎨 印花 / 喷漆 / 抛物线 / 玩偶</h3>
+          <div class="split-item"><div class="split-item-body"><h4>印花 | 灵笼</h4><p>联动主题印花</p></div></div>
+          <div class="split-item"><div class="split-item-body"><h4>印花 | 白月魁</h4><p>白月魁主题印花</p></div></div>
+          <div class="split-item"><div class="split-item-body"><h4>喷漆 - 白月魁</h4><p>白月魁主题喷漆</p></div></div>
+          <div class="split-item"><div class="split-item-body"><h4>玩偶 - 白月天玩偶</h4><p>白月天形象玩偶</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 生化模式重构 -->
+    <div class="tier-section tier-red" style="margin-top:24px">
+      <div class="tier-header">
+        <div class="tier-dot td-red"></div>
+        <div class="tier-name">核心玩法重构 — 生化灵笼</div>
+        <div class="tier-badge tb-red">全量玩家 · 免费体验</div>
+      </div>
+      <div class="content-card full" style="background:transparent;border:none;padding:0;">
+        <ul>
+          <li class="hl">新地图「玛娜禁区」：还原灵笼末世废土场景，三维立体战斗空间</li>
+          <li class="hl">白月魁生化模式变身超·终极猎手：白发+专武唐刀「阿赖耶识」，近战连招+远程剑气+聚怪击退</li>
+          <li class="hl">可驾驶「重立体机甲」：飞行+超载模式+剑投掷，重火力压制幽灵</li>
+          <li>全幽灵血量上调，新增主动技能（腐蚀炸弹/生命转化），深渊终结者强化回归</li>
+          <li>噬极兽加入生化战场</li>
+        </ul>
+      </div>
+    </div>
+
+
+
+  </div>
+
+  <!-- ============================================================ -->
+<!-- Section 2: 玩法联动内容                                        -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec2">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(200,149,46,0.10);color:var(--gold)">⚔️</div>
+      二、玩法联动内容
+    </div>
+
+    <div class="calc-box" style="margin-bottom:20px;border-color:rgba(200,149,46,0.15)">
+      <strong style="color:var(--gold)">本节结论</strong>：联动核心围绕生化模式重构，白月魁角色是玩法核心载体（生化模式变身超·终极猎手，专属强度锁定付费），王者级武器拥有碾压级属性差异。新地图+机甲+幽灵方增强+噬极兽全量玩家免费体验，免费层覆盖「能不能玩」，付费层同时解决「好不好看」和「强不强」。
+    </div>
+
+    <div class="content-card full" style="background:transparent;border:none;padding:0;">
+      <div class="tier-section tier-red" style="margin-bottom:0">
+        <div class="tier-header">
+          <div class="tier-dot td-red"></div>
+          <div class="tier-name">版本「腥荭之潮」 · 2026.5.21 上线</div>
+          <div class="tier-badge tb-red">全量玩家 · 免费体验</div>
+        </div>
+        <div class="content-grid">
+          <div class="content-card">
+            <h3><span class="cc-badge badge-new">新地图</span> 玛娜禁区</h3>
+            <ul>
+              <li class="hl">还原灵笼末世废土场景，三维立体战斗空间</li>
+              <li>生化灵笼模式专属地图，全量玩家免费体验</li>
+            </ul>
+            <img class="sec-img" src="assets/images/cfm/cfm-29.jpg" alt="玛娜禁区地图">
+          </div>
+          <div class="content-card">
+            <h3><span class="cc-badge badge-hot">核心机制</span> 白月魁变身</h3>
+            <ul>
+              <li class="hl">白月魁在生化模式自动变身「超·终极猎手」</li>
+              <li>白发形态 + 专属唐刀「阿赖耶识」</li>
+              <li>近战连招 + 远程剑气 + 聚怪击退，不能持枪</li>
+              <li>其他模式为黑发常态，可持枪</li>
+            </ul>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;">
+              <img src="assets/images/cfm/cfm-30.jpg" alt="白月魁-黑发常态" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px 0 0 8px;border:1px solid var(--border);cursor:zoom-in">
+              <img src="assets/images/cfm/cfm-31.jpg" alt="终极猎手白月魁" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0 8px 8px 0;border:1px solid var(--border);cursor:zoom-in">
+            </div>
+          </div>
+          <div class="content-card">
+            <h3><span class="cc-badge badge-hot">新载具</span> 重立体机甲</h3>
+            <ul>
+              <li>可驾驶机甲参战，飞行 + 超载模式 + 剑投掷</li>
+              <li>重火力压制幽灵</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h3><span class="cc-badge badge-new">新NPC</span> 噬极兽 + 幽灵方增强</h3>
+            <ul>
+              <li>噬极兽：灵笼IP经典怪物，作为幽灵方NPC加入生化战场</li>
+              <li>全幽灵血量上调，新增主动技能（腐蚀炸弹/生命转化）</li>
+              <li>深渊终结者强化回归</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Section 3: 怎么卖的 — 奖池内容+价格+机制                       -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec3">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(212,133,58,0.10);color:var(--orange)">💰</div>
+      三、怎么卖的
+    </div>
+
+    <div class="calc-box" style="margin-bottom:20px;border-color:rgba(212,133,58,0.15)">
+      <strong style="color:var(--orange)">本节结论</strong>：双池并行——破晓夺宝（钻石驱动，浅付费，120抽免费覆盖80%保底）覆盖中低付费用户，灵笼夺宝（CFM币驱动，深付费，6元/抽）收割高付费用户。折扣礼包（888/1088/1188币）降低收集门槛，累抽奖励持续拉动付费深度。价格带¥6~¥3,800+全覆盖。
+    </div>
+
+    <div class="mech-flow">
+
+      <!-- 破晓夺宝 -->
+      <div class="mech-block mb-blue">
+        <h4>💎 池一：破晓钻石夺宝 <span style="font-size:13px;color:var(--text);font-weight:400">— 钻石驱动，联动武器池（半活跃半付费）</span></h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;" class="kv-grid">
+          <div>
+            <div class="kv-row"><span class="kv-label">活动时间</span><span class="kv-value">5月21日起</span></div>
+            <div class="kv-row"><span class="kv-label">抽奖货币</span><span class="kv-value">钻石</span><span class="kv-note">（游戏内免费+付费获取）</span></div>
+            <div class="kv-row"><span class="kv-label">单抽价格</span><span class="price-tag pt-blue">6元/次 or 300钻石/次</span></div>
+            <div class="kv-row"><span class="kv-label">十连抽</span><span class="price-tag pt-blue">95折</span><span class="kv-note">（2850钻/10次）</span></div>
+            <div class="kv-row"><span class="kv-label">兑换币产出</span><span class="kv-value" style="color:var(--blue)">~2.95 破晓兑换币/抽</span><span class="kv-note">（预期均值）</span></div>
+          </div>
+          <div>
+            <div class="kv-row"><span class="kv-label">奖池核心</span><span class="kv-value">HK416-破晓 / 撕裂者T97型 / 变形双斩</span></div>
+            <div class="kv-row"><span class="kv-label">保底机制</span><span class="kv-value">150抽保底出主武器</span></div>
+            <div class="kv-row"><span class="kv-label">免费力度</span><span class="kv-value" style="color:var(--green)">完成任务领120抽</span><span class="kv-note">= 80%保底进度</span></div>
+            <div class="kv-row"><span class="kv-label">120抽条件</span><span class="kv-value" style="font-size:12.5px;line-height:1.7">3个自然周各登满7天 + 15局排位 + 5局生化灵笼<span class="kv-note">（零氪零门槛）</span></span></div>
+            <div class="kv-row"><span class="kv-label">补满保底</span><span class="kv-value">需补30抽 ≈ 8,550钻</span></div>
+          </div>
+        </div>
+        <div class="img-row" style="margin-top:18px">
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-32.jpg" alt="破晓夺宝界面">
+            <div class="img-caption">破晓钻石夺宝界面</div>
+          </div>
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-33.jpg" alt="破晓夺宝奖励">
+            <div class="img-caption">破晓夺宝奖励一览</div>
+          </div>
+        </div>
+        <div class="img-row">
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-34.jpg" alt="破晓夺宝必买">
+            <div class="img-caption">破晓夺宝付费入口</div>
+          </div>
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-35.jpg" alt="破晓夺宝兑换商店">
+            <div class="img-caption">破晓夺宝兑换商店</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 灵笼夺宝 -->
+      <div class="mech-block mb-gold">
+        <h4>🏆 池二：灵笼夺宝 <span style="font-size:13px;color:var(--text);font-weight:400">— CFM币驱动，角色+王者皮肤池（纯付费）</span></h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;" class="kv-grid">
+          <div>
+            <div class="kv-row"><span class="kv-label">活动时间</span><span class="kv-value">5月21日起</span></div>
+            <div class="kv-row"><span class="kv-label">抽奖货币</span><span class="kv-value">CFM币</span><span class="kv-note">（6元=1CFM币）</span></div>
+            <div class="kv-row"><span class="kv-label">单抽价格</span><span class="price-tag pt-gold">6 元/次</span></div>
+            <div class="kv-row"><span class="kv-label">十连抽</span><span class="price-tag pt-gold">首次9折 = 50元/10次</span></div>
+            <div class="kv-row"><span class="kv-label">兑换币产出</span><span class="kv-value" style="color:var(--gold)">~3.64 灵笼兑换币/抽</span><span class="kv-note">（预期均值）</span></div>
+          </div>
+          <div>
+            <div class="kv-row"><span class="kv-label">奖池核心</span><span class="kv-value">白月魁角色 / 王者白虎全套 / 白月魁皮肤</span></div>
+            <div class="kv-row"><span class="kv-label">白月魁角色</span><span class="kv-value" style="color:var(--gold)">500 兑换币</span><span class="kv-note">（官方确认）</span></div>
+            <div class="kv-row"><span class="kv-label">王者白虎-白月魁</span><span class="kv-value" style="color:var(--gold)">520 兑换币</span><span class="kv-note">（官方确认）</span></div>
+            <div class="kv-row"><span class="kv-label">宝库兑换</span><span class="kv-value">2高级竞技币 → 10灵笼夺宝币</span></div>
+            <div class="kv-row"><span class="kv-label">核心概率</span><span class="kv-value">王者白虎0.035% / 白月魁0.150%</span></div>
+          </div>
+        </div>
+        <div class="img-row" style="margin-top:18px">
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-36.jpg" alt="灵笼夺宝界面">
+            <div class="img-caption">灵笼夺宝主界面</div>
+          </div>
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-37.jpg" alt="灵笼夺宝核心奖励概率">
+            <div class="img-caption">核心奖励概率</div>
+          </div>
+        </div>
+        <div class="img-row">
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-38.jpg" alt="白月魁兑换">
+            <div class="img-caption">白月魁角色 · 500兑换币兑换</div>
+          </div>
+          <div>
+            <img class="sec-img" src="assets/images/cfm/cfm-39.jpg" alt="王者白虎白月魁兑换">
+            <div class="img-caption">王者白虎-白月魁 · 520兑换币兑换</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 双池对比 -->
+      <div class="mech-block mb-green" style="padding:24px 28px;">
+        <h4>⚖️ 双池对比速览</h4>
+        <table class="data-table">
+          <thead>
+            <tr><th>维度</th><th style="color:var(--blue)">破晓钻石夺宝</th><th style="color:var(--gold)">灵笼夺宝</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="item-name">货币</td><td>钻石（可免费积攒）</td><td>CFM币（6元/个）</td></tr>
+            <tr><td class="item-name">单抽</td><td>6元 or 300钻石</td><td>6元</td></tr>
+            <tr><td class="item-name">十连</td><td>95折（2850钻）</td><td>首次9折（50元）</td></tr>
+            <tr><td class="item-name">兑换币产出</td><td style="color:var(--blue)">~2.95币/抽</td><td style="color:var(--gold)">~3.64币/抽</td></tr>
+            <tr><td class="item-name">核心产出</td><td>联动武器（半活跃半商业化）</td><td>角色 + 王者皮肤（高付费）</td></tr>
+            <tr><td class="item-name">免费力度</td><td style="color:var(--green)">120抽免费</td><td>宝库2高级币→10夺宝币（限1次）</td></tr>
+            <tr><td class="item-name">付费深度</td><td>浅（补30抽≈8550钻）</td><td>深（白月魁~¥830，全套¥3800+）</td></tr>
+            <tr><td class="item-name">定位</td><td>活跃玩家福利池</td><td>核心付费收割池</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- 折扣礼包 -->
+    <div class="sub-title st-gold">折扣礼包（灵笼夺宝兑换商城）</div>
+    <table class="data-table">
+      <thead><tr><th>礼包</th><th>内容</th><th>兑换币价格</th><th>折合人民币</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="item-name">白月魁礼包</td>
+          <td>白月魁角色 + 专属皮肤</td>
+          <td><span class="pill pill-pay">888 币</span></td>
+          <td style="color:var(--orange)">~¥1,460</td>
+        </tr>
+        <tr>
+          <td class="item-name">COP357王者白虎礼包</td>
+          <td>COP357-王者白虎 + 白月魁皮肤</td>
+          <td><span class="pill pill-pay">1088 币</span></td>
+          <td style="color:var(--orange)">~¥1,790</td>
+        </tr>
+        <tr>
+          <td class="item-name">唐刀王者白虎礼包</td>
+          <td>唐刀-王者白虎 + 白月魁皮肤</td>
+          <td><span class="pill pill-pay">1188 币</span></td>
+          <td style="color:var(--orange)">~¥1,950</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="img-row" style="margin-top:14px">
+      <div>
+        <img class="sec-img" src="assets/images/cfm/cfm-40.jpg" alt="白月魁礼包">
+        <div class="img-caption">白月魁礼包 · 888兑换币</div>
+      </div>
+      <div>
+        <img class="sec-img" src="assets/images/cfm/cfm-41.jpg" alt="COP357王者白虎礼包">
+        <div class="img-caption">COP357王者白虎礼包 · 1088兑换币</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- 累抽奖励 -->
+    <details>
+      <summary class="sub-title st-gold" style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px">
+        累抽奖励（灵笼夺宝）
+        <span style="font-size:12px;color:var(--text);font-weight:400;margin-left:auto">▶ 点击展开</span>
+      </summary>
+      <table class="data-table">
+        <thead><tr><th>累计抽数</th><th>奖励</th><th>兑换币累计</th></tr></thead>
+        <tbody>
+          <tr><td class="item-name">10抽</td><td>英雄之钥 ×1</td><td style="color:var(--text)">—</td></tr>
+          <tr><td class="item-name">30抽</td><td>灵笼兑换币 ×5</td><td style="color:var(--gold)">5</td></tr>
+          <tr><td class="item-name">50抽</td><td>灵笼兑换币 ×10</td><td style="color:var(--gold)">15</td></tr>
+          <tr><td class="item-name">80抽</td><td>英雄之钥 ×2</td><td style="color:var(--text)">15</td></tr>
+          <tr><td class="item-name">100抽</td><td>灵笼兑换币 ×15</td><td style="color:var(--gold)">30</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Section 4: 怎么送的 — 免费福利                                 -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec4">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(45,159,111,0.10);color:var(--green)">🎁</div>
+      四、怎么送的
+    </div>
+
+    <div class="calc-box" style="margin-bottom:20px;border-color:rgba(45,159,111,0.15)">
+      <strong style="color:var(--green)">本节结论</strong>：免费层厚福利拉活跃——120抽破晓夺宝（等值3.6万钻）覆盖80%保底，荷光者角色降低参与门槛，500钻+3骰助力破晓池，新地图+新模式全量免费。免费层解决「能不能玩」，为付费层（强度+外观）建立基数。
+    </div>
+
+    <div class="welfare-grid">
+      <div class="welfare-card">
+        <div class="wc-icon">👩‍🦰</div>
+        <div class="wc-body">
+          <div class="wc-name">荷光者 + 100觉醒石</div>
+          <div class="wc-cond">光涤吾魂 · 登录6天+5局排位免费送</div>
+          <div class="wc-desc">联动限定角色，零氪金门槛，附赠100觉醒石（消耗100个可将角色觉醒为强化版）</div>
+        </div>
+        <img class="wc-img" src="assets/images/cfm/cfm-42.jpg" alt="荷光者">
+      </div>
+      <div class="welfare-card">
+        <div class="wc-icon">🎰</div>
+        <div class="wc-body">
+          <div class="wc-name">破晓夺宝120连抽</div>
+          <div class="wc-cond">完成任务免费领 · 活动期5/21–7/1（约6周）</div>
+          <div class="wc-desc">3个自然周各登满7天（≈累计21天，不必连续）+ 15局排位 + 5局生化灵笼，等值约36,000钻石，覆盖80%保底，零氪零门槛</div>
+        </div>
+        <img class="wc-img" src="assets/images/cfm/cfm-43.jpg" alt="破晓送抽活动">
+      </div>
+      <div class="welfare-card">
+        <div class="wc-icon">💎</div>
+        <div class="wc-body">
+          <div class="wc-name">500钻石 + 3个王者之骰</div>
+          <div class="wc-cond">版本更新 · 登录即送</div>
+          <div class="wc-desc">上线即领，王者之骰为飞行棋抽奖道具，500钻可直接用于破晓夺宝</div>
+        </div>
+      </div>
+      <div class="welfare-card">
+        <div class="wc-icon">🗺️</div>
+        <div class="wc-body">
+          <div class="wc-name">新地图「玛娜禁区」 + 生化灵笼模式</div>
+          <div class="wc-cond">全量玩家 · 免费体验</div>
+          <div class="wc-desc">灵笼末世废土场景 + 白月魁变身/机甲/噬极兽等联动玩法，全量免费</div>
+        </div>
+        <img class="wc-img" src="assets/images/cfm/cfm-44.jpg" alt="玛娜禁区">
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Section 5: 商业化策略总结                                      -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec5">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(200,144,48,0.10);color:var(--amber)">📊</div>
+      五、商业化策略总结
+    </div>
+
+    <div class="summary-box" style="margin-bottom:0">
+      <h3>商业化策略总结</h3>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="si-label">免费层 — 厚福利拉活跃</div>
+          <div class="si-text">破晓120抽（等值3.6万钻）+ 免费角色荷光者 + 登录500钻+3个王者之骰（飞行棋抽奖道具）。免费层力度大，确保全量玩家参与联动内容，拉高DAU和留存。</div>
+        </div>
+        <div class="summary-item">
+          <div class="si-label">付费层 — 双池分层收割</div>
+          <div class="si-text">破晓池（钻石）定位浅付费，120抽免费覆盖80%保底；灵笼池（CFM币）定位深付费，白月魁500币/王者白虎520币，礼包888~1188币，价格带¥680~3800+全覆盖。累抽+宝库兑换持续拉动付费深度。</div>
+        </div>
+        <div class="summary-item">
+          <div class="si-label">设计特点 — 免费「入门」，付费「美且强」</div>
+          <div class="si-text">免费层覆盖内容体验（生化灵笼/新地图/荷光者/联动武器），付费层同时卖强度与外观：王者级武器拥有碾压级属性差异，白月魁变身超·终极猎手专属玩法——付费不只是「好看」，更是「好用」。资源三级分层清晰：纯付费（强度+外观）→半活跃半付费（武器强度+外观）→纯免费（内容体验），逐层降低付费压力。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Section 6: 玩家舆论                                            -->
+  <!-- ============================================================ -->
+  <div class="section" id="sec6">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(139,107,174,0.10);color:var(--purple)">💬</div>
+      六、玩家舆论
+    </div>
+
+    <!-- 情绪分布条 -->
+    <div class="sub-title" style="border-left-color:var(--purple)">舆情情绪分布（42条有效原话）</div>
+    <div class="sentiment-bar">
+      <div class="sb-neg" style="width:45%">强负面 45%</div>
+      <div class="sb-wneg" style="width:25%">弱负面 25%</div>
+      <div class="sb-neu" style="width:20%">中立 20%</div>
+      <div class="sb-pos" style="width:10%">正面 10%</div>
+    </div>
+    <div class="sentiment-legend">
+      <span class="sl-neg">强负面：废了/垃圾/慎重氪金/谁还玩生化</span>
+      <span class="sl-wneg">弱负面：水多加面/策划爽吃/及格线以下</span>
+      <span class="sl-neu">中立：数值对比/Bug反馈/官方调整</span>
+      <span class="sl-pos">正面：好爽啊/免费出的都爽/灵魂舞者好看</span>
+    </div>
+
+    <!-- 维度正负面对比 -->
+    <div class="sub-title" style="border-left-color:var(--purple)">维度反馈 — 正面 vs 负面（来源：贴吧 / 抖音 / B站）</div>
+    <table class="feedback-table">
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th class="fb-pos">👍 正面</th>
+          <th class="fb-neg">👎 负面</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fb-dim">外观品质</td>
+          <td class="fb-pos-text">「灵魂舞者好看」— 贴吧<br>「高画质可以看到大腿里面的血管」— 贴吧<br>「白老板只有灵魂武者好看」赞10 — 贴吧</td>
+          <td class="fb-neg-text">「只有灵魂武者好看，警匪太丑了点」— 贴吧<br>「红衣服的形态真的像东北雨姐」— 贴吧<br>「检视和拿刀动作想必是有所参考吧」（暗示抄袭）— B站</td>
+        </tr>
+        <tr>
+          <td class="fb-dim">角色强度<br><span style="font-size:11px;color:var(--crimson)">⚠ 核心舆情焦点</span></td>
+          <td class="fb-pos-text">「攻速加范围穿透...爽就完了」— 抖音<br>「免费出的给我大爽了」赞21 — 抖音<br>「剑气没有距离修正，对着复活点猛猛挥」— B站</td>
+          <td class="fb-neg-text">「剑气从1500+砍到不到1200，废了已经」赞59 — B站<br>「如果是终极生化玩家就不值得氪金，不如王霆炮」赞303 — B站 UP主<br>「打终极生化好多属性都吃不上」— 抖音<br>「DPS被狂怒咆哮碾压，总伤5倍差距」赞13 — B站</td>
+        </tr>
+        <tr>
+          <td class="fb-dim">玩法体验</td>
+          <td class="fb-pos-text">「白月魁好爽啊，刷了个第一」— 抖音</td>
+          <td class="fb-neg-text">「枪战游戏给搞成仙剑奇侠传了」— 抖音<br>「联动玩法又扑了一个…经典'我做的游戏我不玩'」— B站<br>「图做那么大还不如换皮生化大战场」— B站<br>「开技能跑来跑去太讨厌不好玩」— 抖音</td>
+        </tr>
+        <tr>
+          <td class="fb-dim">氪金体验</td>
+          <td class="fb-pos-text">「16元20抽居然抽到了…嘿嘿」— 贴吧<br>「一个648就出王者白虎了」— B站</td>
+          <td class="fb-neg-text">「其它游戏648能买好东西，CFM只能抽到一堆垃圾」赞47 — B站<br>「策划又要美美爽吃了」1个月6轮夺宝 — B站<br>「白月魁≈400-550元，不如王霆炮」— 贴吧</td>
+        </tr>
+        <tr>
+          <td class="fb-dim">优化/性能</td>
+          <td class="fb-pos-text" style="color:var(--text)">—</td>
+          <td class="fb-neg-text">「Unity优化比逆战未来虚幻4都卡，发热严重」— B站<br>「僵尸技能卡手，后摇大，蓄满力无法投出」— B站<br>「被锁帧率60帧，每局循环」— B站</td>
+        </tr>
+        <tr>
+          <td class="fb-dim">社交生态</td>
+          <td class="fb-pos-text" style="color:var(--text)">—</td>
+          <td class="fb-neg-text">「这个游戏谁还玩生化呀？」<b>赞158</b> — 抖音<br>「生化很难有辅助，而且生化很独」— 贴吧<br>「钢子像个无能的丈夫似的跟着白月魁后面追还追不到」— B站</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 高影响力原话TOP5 -->
+    <div class="sub-title" style="border-left-color:var(--crimson);margin-top:24px">🔥 高影响力原话 TOP 5</div>
+    <ul class="hotquote-list">
+      <li>
+        <span class="hq-rank">1</span>「目前实际体验下来，鉴定为白月魁如果是终极生化玩家就不值得氪金，不如王霆炮…总之就是劣势很大，各位大佬慎重氪金」
+        <span class="hq-meta">— CFM小伙子(UP主) · B站 · 赞303</span>
+        <span class="hq-tag">强度不足+不推荐氪金</span>
+      </li>
+      <li>
+        <span class="hq-rank r2">2</span>「这个游戏谁还玩生化呀？」
+        <span class="hq-meta">— 阿兴 · 抖音 · 赞158</span>
+        <span class="hq-tag">生化模式生态恶化</span>
+      </li>
+      <li>
+        <span class="hq-rank r3">3</span>「听我一句劝，别白老板，废了已经。剑气从测试服的1500+变成了不到1200…不愧是喜爱福策划」
+        <span class="hq-meta">— 风早干雪 · B站 · 赞59</span>
+        <span class="hq-tag">削弱幅度过大</span>
+      </li>
+      <li>
+        <span class="hq-rank">4</span>「其它游戏648能买很不错的东西，咱们CFM只能抽到一堆垃圾」
+        <span class="hq-meta">— 吃裤子别闹 · B站 · 赞47</span>
+        <span class="hq-tag">性价比极低</span>
+      </li>
+      <li>
+        <span class="hq-rank">5</span>「钟小葵是猎手可以削，白月魁是氪金角色削不了…又是经典的水多加面面多加水，数值只会越来越崩」
+        <span class="hq-meta">— 长乐无虑 · B站</span>
+        <span class="hq-tag">平衡设计死循环</span>
+      </li>
+    </ul>
+
+  </div>
+
+</div><!-- /container -->
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox" onclick="this.classList.remove('active')">
+  <img id="lightbox-img" src="" alt="放大查看">
+</div>
+
+<script>
+// 图片放大查看
+document.querySelectorAll('.sec-img, .res-card img, .split-item img, .content-card img, .rl-thumb, .wc-img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('active');
+  });
+});
+document.getElementById('lightbox').addEventListener('click', function() {
+  this.classList.remove('active');
+});
+
+// 侧边栏 hover 展开/收起
+(function(){
+  var nav = document.getElementById('sidebarNav');
+  var panel = document.getElementById('sidebarPanel');
+  var btn = document.getElementById('sidebarToggle');
+  // 鼠标悬停展开
+  nav.addEventListener('mouseenter', function(){
+    panel.classList.remove('collapsed');
+    btn.textContent = '✕';
+  });
+  // 鼠标离开收起
+  nav.addEventListener('mouseleave', function(){
+    panel.classList.add('collapsed');
+    btn.textContent = '☰';
+  });
+})();
+
+// 滚动高亮导航
+(function(){
+  var links = document.querySelectorAll('.sp-link');
+  var sections = [];
+  links.forEach(function(link){
+    var sec = document.getElementById(link.getAttribute('data-sec'));
+    if(sec) sections.push({el: sec, link: link});
+  });
+  function onScroll(){
+    var scrollY = window.scrollY + 120;
+    var current = null;
+    for(var i = sections.length - 1; i >= 0; i--){
+      if(sections[i].el.offsetTop <= scrollY){
+        current = sections[i]; break;
+      }
+    }
+    links.forEach(function(l){ l.classList.remove('active'); });
+    if(current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
