@@ -1,1696 +1,328 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>郑剀元 — Design Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bg: '#0a0a0f',
-                        fg: '#f0ebe3',
-                        muted: '#6b6b7b',
-                        accent: '#c9a96e',
-                        accentLight: '#e8d5b0',
-                        card: '#13131a',
-                        border: '#2a2a35',
-                    },
-                    fontFamily: {
-                        serif: ['"Noto Serif SC"', 'serif'],
-                        sans: ['"Space Grotesk"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            scrollbar-width: thin;
-            scrollbar-color: #c9a96e #0a0a0f;
-        }
-
-        body {
-            background: #0a0a0f;
-            color: #f0ebe3;
-            font-family: 'Space Grotesk', sans-serif;
-            overflow-x: hidden;
-        }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0a0f; }
-        ::-webkit-scrollbar-thumb { background: #c9a96e; border-radius: 3px; }
-
-        /* ===== Navigation ===== */
-        .nav-glass {
-            background: rgba(10, 10, 15, 0.7);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(201, 169, 110, 0.1);
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.3s;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: #c9a96e;
-            transition: width 0.3s;
-        }
-        .nav-link:hover::after { width: 100%; }
-        .nav-link:hover { color: #c9a96e; }
-        .nav-link.active { color: #c9a96e; }
-        .nav-link.active::after { width: 100%; }
-
-        /* ===== Dropdown Nav ===== */
-        .nav-dropdown { position: relative; }
-        .nav-dropdown-menu {
-            position: absolute;
-            top: calc(100% + 12px);
-            left: 50%;
-            transform: translateX(-50%) translateY(8px);
-            opacity: 0;
-            visibility: hidden;
-            background: rgba(19, 19, 26, 0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(201, 169, 110, 0.15);
-            border-radius: 12px;
-            padding: 6px;
-            min-width: 200px;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 100;
-        }
-        .nav-dropdown:hover .nav-dropdown-menu,
-        .nav-dropdown.open .nav-dropdown-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-        .nav-dropdown-menu a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            color: #6b6b7b;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-        .nav-dropdown-menu a:hover,
-        .nav-dropdown-menu a.active {
-            color: #c9a96e;
-            background: rgba(201, 169, 110, 0.08);
-        }
-        .nav-dropdown-menu a .dd-num {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 600;
-            color: rgba(201, 169, 110, 0.4);
-            min-width: 18px;
-        }
-        .nav-dropdown-menu a.active .dd-num { color: #c9a96e; }
-
-        /* ===== Hero ===== */
-        .hero-name {
-            font-family: 'Noto Serif SC', serif;
-            font-weight: 900;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-line {
-            overflow: hidden;
-        }
-        .hero-line span {
-            display: inline-block;
-            transform: translateY(110%);
-        }
-
-        .tag-item {
-            border: 1px solid rgba(201, 169, 110, 0.3);
-            padding: 6px 16px;
-            border-radius: 100px;
-            font-size: 0.875rem;
-            color: #c9a96e;
-            transition: all 0.3s;
-            cursor: default;
-        }
-        .tag-item:hover {
-            background: rgba(201, 169, 110, 0.1);
-            border-color: #c9a96e;
-        }
-
-        .scroll-indicator {
-            animation: scrollBounce 2s ease-in-out infinite;
-        }
-        @keyframes scrollBounce {
-            0%, 100% { transform: translateY(0); opacity: 0.5; }
-            50% { transform: translateY(12px); opacity: 1; }
-        }
-
-        /* ===== Section Headers ===== */
-        .section-number {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 300;
-            font-size: 5rem;
-            color: rgba(201, 169, 110, 0.08);
-            position: absolute;
-            top: -2rem;
-            left: -1rem;
-            line-height: 1;
-        }
-
-        /* ===== Horizontal Scroll for Dino Project ===== */
-        .horizontal-wrapper {
-            display: flex;
-            flex-wrap: nowrap;
-            width: fit-content;
-        }
-
-        .horizontal-panel {
-            min-width: 100vw;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 8vw;
-        }
-
-        /* ===== Bento Grid ===== */
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: auto;
-            gap: 16px;
-        }
-
-        .bento-item {
-            background: #13131a;
-            border: 1px solid #2a2a35;
-            border-radius: 16px;
-            overflow: hidden;
-            position: relative;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            cursor: pointer;
-        }
-
-        .bento-item:hover {
-            border-color: rgba(201, 169, 110, 0.4);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-        }
-
-        .bento-item.span-2 { grid-column: span 2; }
-        .bento-item.row-2 { grid-row: span 2; }
-
-        /* ===== Iron Particle Canvas ===== */
-        #ironParticles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.4;
-        }
-
-        /* ===== Contact Section ===== */
-        .contact-card {
-            background: linear-gradient(135deg, rgba(201, 169, 110, 0.05), rgba(201, 169, 110, 0.02));
-            border: 1px solid rgba(201, 169, 110, 0.2);
-            border-radius: 24px;
-            backdrop-filter: blur(10px);
-            transition: all 0.4s;
-        }
-        .contact-card:hover {
-            border-color: rgba(201, 169, 110, 0.5);
-            background: linear-gradient(135deg, rgba(201, 169, 110, 0.1), rgba(201, 169, 110, 0.04));
-        }
-
-        /* ===== Skill Tags ===== */
-        .skill-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            color: #8a8a9a;
-            background: rgba(10, 10, 15, 0.6);
-            border: 1px solid rgba(42, 42, 53, 0.8);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            cursor: default;
-            user-select: none;
-        }
-        .skill-tag:hover {
-            color: #f0ebe3;
-            border-color: rgba(201, 169, 110, 0.5);
-            background: rgba(201, 169, 110, 0.08);
-            transform: translateY(-3px) scale(1.04);
-            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.1);
-        }
-        .skill-tag:hover .tag-emoji {
-            transform: scale(1.3) rotate(-8deg);
-        }
-        .skill-tag .tag-emoji {
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            font-size: 1rem;
-            flex-shrink: 0;
-        }
-
-        /* ===== Image hover effect ===== */
-        .img-hover {
-            overflow: hidden;
-            border-radius: 12px;
-        }
-        .img-hover img {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .img-hover:hover img {
-            transform: scale(1.05);
-        }
-
-        /* ===== Responsive ===== */
-        @media (max-width: 768px) {
-            .hero-name { font-size: 3rem !important; }
-            .bento-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .bento-item.span-2 { grid-column: span 2; }
-            .section-number { font-size: 3rem; }
-            .horizontal-panel { padding: 0 4vw; }
-        }
-
-        /* ===== Reveal animations ===== */
-        .reveal { opacity: 0; transform: translateY(40px); }
-        .reveal-left { opacity: 0; transform: translateX(-60px); }
-        .reveal-right { opacity: 0; transform: translateX(60px); }
-        .reveal-scale { opacity: 0; transform: scale(0.9); }
-
-        /* ===== Grain overlay ===== */
-        .grain::before {
-            content: '';
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.5;
-        }
-
-        /* ===== Project detail modal ===== */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-        .modal-overlay.active { display: flex; }
-
-        .modal-content {
-            background: #13131a;
-            border: 1px solid #2a2a35;
-            border-radius: 24px;
-            max-width: 900px;
-            width: 100%;
-            max-height: 85vh;
-            overflow-y: auto;
-            padding: 3rem;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090e">
+  <meta name="description" content="郑剀元的个人作品集。游戏联动商业化调研、交互装置与 AIGC 动画，以及在腾讯天美 J3 工作室的游戏运营实习经历。">
+  <title>郑剀元 · 游戏与设计作品集</title>
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="assets/portfolio.js"></script>
 </head>
-<body class="grain">
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0c1.6 9.4 2.6 10.4 12 12-9.4 1.6-10.4 2.6-12 12-1.6-9.4-2.6-10.4-12-12C9.4 10.4 10.4 9.4 12 0"/></symbol>
+    <symbol id="game" viewBox="0 0 24 24"><path d="M8 5h8c3.5 0 4.3 3.2 5 6.3.9 4.1 1.2 7-1.3 7.5-2.4.6-3.3-3.2-5.7-3.2h-4c-2.4 0-3.3 3.8-5.7 3.2-2.5-.5-2.2-3.4-1.3-7.5C3.7 8.2 4.5 5 8 5Z"/><path d="M6 10.5h4m-2-2v4M15 11.2h.2m2.3-2h.2"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h11v1"/></symbol>
+  </svg>
+  <a class="skip" href="#works">跳到作品</a>
+  <header id="mainNav">
+    <div class="wrap navigation">
+      <a href="#hero" class="brand" aria-label="郑剀元，回到首页"><img src="assets/orbit.svg" alt="" width="39" height="39">KAIYUAN</a>
+      <nav id="menu" aria-label="主导航">
+        <a href="#hero" aria-current="location">首页</a>
+        <a href="#works">精选作品</a>
+        <a href="#experience">实习经历</a>
+        <a href="#about">关于我</a>
+      </nav>
+      <a href="#contact" class="contact-link">联系我 <svg class="icon"><use href="#arrow"/></svg></a>
+      <button id="toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+    </div>
+  </header>
 
-    <!-- Iron Particle Canvas (subtle background effect) -->
-    <canvas id="ironParticles"></canvas>
-
-    <!-- ===== Navigation ===== -->
-    <nav class="nav-glass fixed top-0 left-0 w-full z-50 px-8 py-4 flex items-center justify-between" id="mainNav">
-        <a href="#hero" class="font-serif font-bold text-lg text-fg hover:text-accent transition-colors">
-            郑剀元
+  <main>
+    <section id="hero" aria-label="个人介绍">
+      <div class="wrap hero-inner">
+        <a class="art" href="#project-sundial" aria-label="查看星磁晷曜项目">
+          <img src="assets/images/orbit-cover.webp" width="1942" height="809" fetchpriority="high" alt="以星磁晷曜为原型创作的 AI 概念封面">
         </a>
-        <div class="hidden md:flex items-center gap-8">
-            <a href="#about" class="nav-link text-sm text-muted tracking-wide" data-section="about">关于</a>
-            <a href="#experience" class="nav-link text-sm text-muted tracking-wide" data-section="experience">实习</a>
-            <div class="nav-dropdown">
-                <a href="#works" class="nav-link text-sm text-muted tracking-wide flex items-center gap-1.5 cursor-pointer" data-section="works">
-                    作品
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-                </a>
-                <div class="nav-dropdown-menu">
-                    <a href="#project-dino" data-project="project-dino">
-                        <span class="dd-num">01</span>
-                        <div>
-                            <div class="text-fg font-medium">恐龙VS蚊子大作战</div>
-                            <div class="text-[0.65rem] text-muted/60 mt-0.5">AIGC 动画短片</div>
-                        </div>
-                    </a>
-                    <a href="#project-sundial" data-project="project-sundial">
-                        <span class="dd-num">02</span>
-                        <div>
-                            <div class="text-fg font-medium">星磁晷曜</div>
-                            <div class="text-[0.65rem] text-muted/60 mt-0.5">磁控日晷装置 · 国赛三等奖</div>
-                        </div>
-                    </a>
-                    <a href="#project-more" data-project="project-more">
-                        <span class="dd-num">03</span>
-                        <div>
-                            <div class="text-fg font-medium">More Works</div>
-                            <div class="text-[0.65rem] text-muted/60 mt-0.5">娃娃心脏 · 海报 · 时光机</div>
-                        </div>
-                    </a>
-                    <a href="#project-research" data-project="project-research">
-                        <span class="dd-num">04</span>
-                        <div>
-                            <div class="text-fg font-medium">调研分析</div>
-                            <div class="text-[0.65rem] text-muted/60 mt-0.5">CFM × 灵笼联动拆解</div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <a href="#skills" class="nav-link text-sm text-muted tracking-wide" data-section="skills">技能</a>
-            <a href="#contact" class="text-sm px-5 py-2 rounded-full border border-accent/40 text-accent hover:bg-accent/10 hover:border-accent transition-all tracking-wide">联系我</a>
+        <div class="intro">
+          <p class="eyebrow"><span></span> PORTFOLIO <i>/</i> 2026</p>
+          <h1>郑剀元</h1>
+          <p class="discipline">游戏策划与运营 <i>/</i> 工业设计 <i>/</i> AIGC 创作</p>
+          <p class="affiliation">哈尔滨工业大学（深圳）<span>·</span> 腾讯天美 J3 游戏运营实习生</p>
+          <a class="primary" href="#works">浏览作品 <svg class="icon"><use href="#down"/></svg></a>
         </div>
-        <!-- Mobile menu button -->
-        <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <path d="M3 7h18M3 11h18M3 15h18"/>
-            </svg>
-        </button>
-    </nav>
+        <a class="art-link" href="#project-sundial"><svg class="icon"><use href="#star"/></svg>星磁晷曜 <span>交互装置</span><svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
 
-    <!-- Mobile menu -->
-    <div id="mobileMenu" class="fixed inset-0 bg-bg/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center gap-6 hidden">
-        <a href="#hero" class="text-3xl font-serif text-fg hover:text-accent transition-colors mobile-link">首页</a>
-        <a href="#about" class="text-3xl font-serif text-fg hover:text-accent transition-colors mobile-link">关于</a>
-        <a href="#experience" class="text-3xl font-serif text-fg hover:text-accent transition-colors mobile-link">实习</a>
-        <a href="#works" class="text-3xl font-serif text-fg hover:text-accent transition-colors mobile-link">作品</a>
-        <div class="flex flex-col items-center gap-3 mt-2">
-            <a href="#project-dino" class="text-lg text-muted hover:text-accent transition-colors mobile-link pl-4 border-l border-border">恐龙VS蚊子大作战</a>
-            <a href="#project-sundial" class="text-lg text-muted hover:text-accent transition-colors mobile-link pl-4 border-l border-border">星磁晷曜</a>
-            <a href="#project-more" class="text-lg text-muted hover:text-accent transition-colors mobile-link pl-4 border-l border-border">More Works</a>
-            <a href="#project-research" class="text-lg text-muted hover:text-accent transition-colors mobile-link pl-4 border-l border-border">调研分析</a>
+    <section id="works" class="wrap section" aria-labelledby="work-heading">
+      <div class="works-bar">
+        <h2 id="work-heading">精选作品 <small>SELECTED WORKS</small></h2>
+        <div class="filters" role="group" aria-label="筛选作品">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="game" aria-pressed="false">游戏研究</button>
+          <button type="button" data-filter="design" aria-pressed="false">工业设计</button>
+          <button type="button" data-filter="visual" aria-pressed="false">视觉创作</button>
         </div>
-        <a href="#skills" class="text-3xl font-serif text-fg hover:text-accent transition-colors mobile-link mt-4">技能</a>
-        <a href="#contact" class="text-3xl font-serif text-accent mobile-link mt-4">联系我</a>
-        <button id="menuClose" class="absolute top-5 right-8 w-10 h-10 flex items-center justify-center text-fg text-3xl hover:bg-white/5 rounded-lg transition-colors">&times;</button>
+      </div>
+      <p class="sr-only" aria-live="polite" id="result-count"></p>
+      <section class="work-group" data-type="game" aria-labelledby="game-heading">
+        <h3 id="game-heading"><svg class="icon" aria-hidden="true"><use href="#game"/></svg>游戏研究</h3>
+        <div class="work-grid">
+          <a class="work" href="CFM灵笼联动分析.html" id="project-research">
+            <div class="cover cfm"><img src="assets/images/cfm/cfm-16.jpg" alt="《灵笼》联动角色白月魁"></div>
+            <h4>CFM × 灵笼 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>商业化拆解 <span>·</span> 双夺宝池与生化模式改造</p>
+          </a>
+          <a class="work" href="和平精英斩神联动-商业化报告.html">
+            <div class="cover zs"><img src="assets/images/zhanshen/zs-36.jpg" alt="《和平精英》斩神联动奇遇轮盘"></div>
+            <h4>和平精英 × 斩神 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>联动调研 <span>·</span> 奖池定价、兑换与玩家反馈</p>
+          </a>
+        </div>
+      </section>
+      <section class="work-group" data-type="design" aria-labelledby="design-heading">
+        <h3 id="design-heading"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>工业设计</h3>
+        <div class="work-grid">
+          <a class="work" href="#project-sundial">
+            <div class="cover dial"><img src="assets/images/page15_X20.png" loading="lazy" alt="透明亚克力日晷与金属支架的整体效果"></div>
+            <h4>星磁晷曜 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>磁控日晷 <span>·</span> 计算机设计大赛国家三等奖</p>
+          </a>
+          <a class="work" href="#project-heart" id="project-more">
+            <div class="cover heart"><img src="assets/images/page16_X4.png" loading="lazy" alt="智能娃娃心脏的三种形态"></div>
+            <h4>智能娃娃心脏 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>交互原型 <span>·</span> 深圳 Maker Faire</p>
+          </a>
+          <a class="work" href="#project-timemachine">
+            <div class="cover"><img src="assets/images/page17_X6.png" loading="lazy" alt="时光机的像素装饰和灯光细节"></div>
+            <h4>时光机外观设计 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>产品造型 <span>·</span> 制造工艺试验</p>
+          </a>
+        </div>
+      </section>
+      <section class="work-group" data-type="visual" aria-labelledby="visual-heading">
+        <h3 id="visual-heading"><svg class="icon" aria-hidden="true"><use href="#film"/></svg>视觉创作</h3>
+        <div class="work-grid">
+          <a class="work" href="#project-dino">
+            <div class="cover dino">
+              <img src="assets/images/dino-cover.jpg" loading="lazy" alt="霸王龙与拉小提琴的蚊子对视">
+              <span class="duration">▶　01:46</span>
+            </div>
+            <h4>恐龙 VS 蚊子大作战 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>AIGC 动画 <span>·</span> 负责人、导演、剪辑</p>
+          </a>
+          <a class="work" href="#project-weird">
+            <div class="cover weird"><img src="assets/images/page16_X13.png" loading="lazy" alt="Weird 系列插画"></div>
+            <h4>Weird 梦核海报 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>插画设计 <span>·</span> 深圳 unfold 书展</p>
+          </a>
+          <a class="work" href="#project-board">
+            <div class="cover board"><img src="assets/images/page18_X8.png" loading="lazy" alt="制造工艺试验展板版式"></div>
+            <h4>课程展板设计 <svg class="icon"><use href="#arrow"/></svg></h4>
+            <p>版式设计 <span>·</span> 小组作品</p>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section id="experience" class="wrap section" aria-labelledby="exp-heading">
+      <h2 id="exp-heading">实习经历 <small>EXPERIENCE</small></h2>
+      <div class="job">
+        <div class="company">
+          <img src="assets/images/NZM%20logo.png" alt="逆战未来" width="64" height="64" loading="lazy">
+          <div>
+            <h3>腾讯天美 J3 工作室</h3>
+            <p>《逆战未来》游戏运营实习生</p>
+            <time datetime="2026-04">2026.04 — 至今</time>
+          </div>
+        </div>
+        <ol class="responsibilities">
+          <li><h4>商业化资源运营</h4><p>支持游戏内商业化资源的制作与投放。</p></li>
+          <li><h4>典藏金皮肤优化</h4><p>整理典藏金皮肤资源，优化游戏内展示效果。</p></li>
+          <li><h4>IP 联动</h4><p>参与 IP 联动项目，协同推进商业化资源上线。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section" aria-labelledby="about-heading">
+      <h2 id="about-heading">关于我 <small>ABOUT ME</small></h2>
+      <div class="bio">
+        <img class="portrait" width="1013" height="1350" src="assets/images/page2_X4.png" alt="郑剀元个人肖像海报" loading="lazy">
+        <div>
+          <h3>郑剀元</h3>
+          <p class="school">哈尔滨工业大学（深圳）<span>未来设计学院 · 工业设计</span></p>
+          <p>我喜欢玩 FPS，也喜欢拆解游戏活动。研究一次联动时，我会先看玩家能体验到什么，再去算拿到心仪奖励要花多少，最后对照玩家反馈，找出设计和体验之间的落差。</p>
+          <p>在设计里，我用 Rhino 和 Blender 做造型，用 Arduino 把光影和运动做成能互动的原型。做动画时，我把手绘和 AI 生成的镜头放在一起，试着用画风的变化讲故事。</p>
+          <ul class="honors">
+            <li>全国大学生计算机设计大赛国家三等奖（队长）</li>
+            <li>哈工大学院工作奖学金</li>
+            <li>英语六级（CET-6）</li>
+          </ul>
+        </div>
+      </div>
+      <div id="skills">
+        <details>
+          <summary>技能与工具 <small>SKILLS</small></summary>
+          <dl class="tools">
+            <dt>设计与建模</dt><dd>Rhino、Blender、KeyShot、C4D、Unity、Figma、Photoshop、Canva、CAD、手绘速写、工程制图、产品造型设计</dd>
+            <dt>AIGC 创作</dt><dd>Stable Diffusion、Midjourney、即梦、可灵、Tripo、WorkBuddy、OpenClaw、Trae、Kimi、Coze、阿里云 AI、提示词设计</dd>
+            <dt>动态影像</dt><dd>分镜设计、AIGC 动画制作、Premiere、剪映专业版</dd>
+            <dt>硬件与开发</dt><dd>Arduino、C 语言、Mind+、拓竹 3D 打印、LED 灯带控制、电磁体驱动、Miro 协作</dd>
+          </dl>
+        </details>
+        <details>
+          <summary>游戏经历 <small>GAMING</small></summary>
+          <div class="games">
+            <table aria-label="个人游戏经历">
+              <thead><tr><th>游戏</th><th>时长 / 进度</th><th>段位与成就</th><th>充值</th></tr></thead>
+              <tbody>
+                <tr><th>三角洲行动</th><td>1,500 h</td><td>多赛季三角洲巅峰</td><td>4,000+</td></tr>
+                <tr><th>无畏契约</th><td>1,000 h</td><td>最高钻石</td><td>3,000+</td></tr>
+                <tr><th>金铲铲之战</th><td>4,000 h</td><td>多赛季大师</td><td>10,000+</td></tr>
+                <tr><th>Dark and Darker</th><td>2,000 h</td><td>全 Boss 精通</td><td>—</td></tr>
+                <tr><th>王者万象棋</th><td>1,700 分</td><td>王者</td><td>2,000+</td></tr>
+                <tr><th>英雄联盟手游</th><td>500 h</td><td>最高宗师</td><td>—</td></tr>
+                <tr><th>绝区零</th><td>开服玩家</td><td>—</td><td>3,000+</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>联系我 <small>CONTACT</small></h2>
+      <div class="contacts">
+        <a href="mailto:2889691772@qq.com"><small>邮箱</small>2889691772@qq.com <svg class="icon"><use href="#arrow"/></svg></a>
+        <a href="tel:13802309660"><small>电话</small>138 0230 9660 <svg class="icon"><use href="#arrow"/></svg></a>
+        <button type="button" id="wechat" aria-label="复制微信号 zky-0vO_"><small>微信</small><span>zky-0vO_</span> <svg class="icon"><use href="#copy"/></svg></button>
+      </div>
+      <div class="closing"><span>© 2026 郑剀元</span><a href="#hero">回到顶部 <svg class="icon"><use href="#down"/></svg></a></div>
     </div>
+  </footer>
+  <div role="status" id="notice"></div>
 
-    <!-- ===== Hero Section ===== -->
-    <section id="hero" class="min-h-screen flex flex-col justify-center px-8 md:px-16 lg:px-24 relative">
-        <div class="max-w-5xl">
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-3 mb-10 reveal">
-                <span class="tag-item">游戏策划 / 运营</span>
-                <span class="tag-item">AIGC 热爱者</span>
-                <span class="tag-item">工业设计</span>
-                <span class="tag-item">哈尔滨工业大学</span>
-            </div>
+  <!-- Project pages use native dialogs so the gallery keeps its scroll position. -->
+  <dialog class="case" id="project-dino" aria-labelledby="dino-title">
+    <div class="case-top"><span>视觉创作 / AIGC 动画</span><button type="button" aria-label="关闭作品"><svg class="icon"><use href="#close"/></svg></button></div>
+    <article>
+      <h2 id="dino-title">恐龙 VS 蚊子大作战</h2>
+      <p class="credit">负责人、导演、剪辑　 /　课程小组优秀作品</p>
+      <video controls playsinline preload="none" poster="assets/images/dino-cover.jpg" aria-label="恐龙 VS 蚊子大作战动画成片" src="assets/videos/dino-vs-mosquito.mp4"></video>
+      <h3>从彩色日常到黑白大战</h3>
+      <p>一只爱拉小提琴的蚊子搅黄了霸王龙的捕猎、求偶和午睡。忍无可忍的霸王龙，终于向这位小小的对手宣战。</p>
+      <p>前半段用彩色画面交代角色和环境。打斗开始，画面突然切换为黑白线稿，让观众的注意力跟着动作走。</p>
+      <div class="pair">
+        <figure><img loading="lazy" src="assets/images/page5_X4.png" alt="霸王龙造型探索"><figcaption>角色草图与造型参考</figcaption></figure>
+        <figure><img loading="lazy" src="assets/images/page7_X12.png" alt="手绘线稿和蓝色恐龙对比"><figcaption>手绘线稿与 Stable Diffusion 上色对照</figcaption></figure>
+      </div>
+      <h3>一个吼叫镜头的四次处理</h3>
+      <div class="pair process">
+        <figure><img loading="lazy" src="assets/images/page8_X4.png" alt="霸王龙张嘴手绘草图"><figcaption><b>01　手绘草图</b>先定下张嘴的幅度和画面构图。</figcaption></figure>
+        <figure><img loading="lazy" src="assets/images/page8_X10.png" alt="多版手绘风格和运镜对比"><figcaption><b>02　调试运镜</b>保留黑白画风，把镜头推到巨口占满画面，再让它闭合。</figcaption></figure>
+        <figure><img loading="lazy" src="assets/images/page8_X15.png" alt="经过初步处理的吼叫画面"><figcaption><b>03　调整动作</b>提升画面清晰度，尝试倒放素材，让动作衔接自然。</figcaption></figure>
+        <figure><img loading="lazy" src="assets/images/page8_X16.png" alt="嘴部特写与速度线"><figcaption><b>04　后期合成</b>在剪映中抠图、叠加蒙版，配合特效和声音完成镜头。</figcaption></figure>
+      </div>
+      <img loading="lazy" src="assets/images/page9_X4.png" alt="黑白线稿打斗片段">
+    </article>
+  </dialog>
 
-            <!-- Name -->
-            <h1 class="hero-name text-6xl md:text-8xl lg:text-9xl text-fg mb-8">
-                <div class="hero-line"><span>郑剀元</span></div>
-                <div class="hero-line"><span class="text-muted">Design</span></div>
-                <div class="hero-line"><span class="text-muted">Portfolio</span></div>
-            </h1>
-
-            <!-- One-liner -->
-            <p class="text-lg md:text-xl text-muted max-w-xl mb-4 reveal" style="transition-delay: 0.3s">
-                FPS 深度玩家 · 腾讯天美 J3 游戏运营实习生
-            </p>
-            <p class="text-sm text-muted/60 max-w-md reveal" style="transition-delay: 0.4s">
-                探索 AI 辅助设计全链路，用算法与灵感为想象建模。<br>
-                作品曾展于深圳 Maker Faire、unfold 书展。
-            </p>
+  <dialog class="case" id="project-sundial" aria-labelledby="sundial-title">
+    <div class="case-top"><span>工业设计 / 交互装置</span><button type="button" aria-label="关闭作品"><svg class="icon"><use href="#close"/></svg></button></div>
+    <article>
+      <h2 id="sundial-title">星磁晷曜</h2>
+      <p class="credit">组长、系统策划、技术美术　<span>全国大学生计算机设计大赛国家三等奖</span></p>
+      <div class="dial-intro">
+        <img loading="lazy" src="assets/images/page10_X5.png" alt="星磁晷曜整体效果图">
+        <div>
+          <h3>没有太阳，日晷怎么报时？</h3>
+          <p>我们把太阳的移动换成依次亮起的 LED，再用磁力牵引铁粉，令数字随时间浮现、消散。这样，日晷在室内也能运转。</p>
+          <p>表盘经过三代材质方案迭代，结合透明树脂、渐变亚克力和铁粉流体，让光线和纹饰相互叠映。</p>
         </div>
-
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 scroll-indicator">
-            <div class="flex flex-col items-center gap-2">
-                <span class="text-xs text-muted tracking-widest uppercase">Scroll</span>
-                <svg width="20" height="30" viewBox="0 0 20 30" fill="none" stroke="rgba(201,169,110,0.5)" stroke-width="1.5">
-                    <rect x="1" y="1" width="18" height="28" rx="9"/>
-                    <circle cx="10" cy="8" r="2" fill="rgba(201,169,110,0.5)">
-                        <animate attributeName="cy" values="8;16;8" dur="2s" repeatCount="indefinite"/>
-                    </circle>
-                </svg>
-            </div>
+      </div>
+      <h3>从草图到表盘</h3>
+      <img loading="lazy" src="assets/images/page12_X8.png" alt="星磁晷曜设计草图与结构推敲">
+      <p>将刻度和色彩分层，古天文纹饰与白描山水留在盘面上，细密的线条也能和读数区分开。</p>
+      <div class="pair">
+        <img loading="lazy" src="assets/images/page14_X9.png" alt="表盘的白描山水和月相纹饰">
+        <img loading="lazy" src="assets/images/page14_X11.png" alt="亚克力表盘叠层与刻度">
+      </div>
+      <h3>光、磁力与控制系统</h3>
+      <div class="dial-intro">
+        <img loading="lazy" src="assets/images/page13_X6.png" alt="日晷结构分解示意图">
+        <div>
+          <h4>LED 光源</h4><p>使用 C 语言为 Arduino 编程，每隔 12 分钟让一组连续的 3 颗 LED 向前移动，模拟日照方向的变化。</p>
+          <h4>流体表盘</h4><p>在中空表盘里灌入流体，通过电磁体带动铁粉沿圆周运动。</p>
+          <h4>主控电路</h4><p>在框架与表盘连接处布置主控板，协调舵机、磁铁和灯光。</p>
         </div>
-    </section>
-
-    <!-- ===== About Section ===== -->
-    <section id="about" class="py-32 px-8 md:px-16 lg:px-24 relative">
-        <div class="max-w-7xl mx-auto">
-            <div class="relative mb-16">
-                <span class="section-number">01</span>
-                <h2 class="font-serif text-4xl md:text-5xl font-bold text-fg relative z-10">关于我</h2>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div class="reveal-left">
-                    <!-- 🖼️ [位置A-关于我头像] 你的个人profile照片，建议使用半身照或头像，居中构图最佳。当前：page2_X4.png（作品集中的个人照） -->
-                    <div class="img-hover">
-                        <img src="assets/images/page2_X4.png" alt="郑剀元" class="w-full rounded-2xl object-cover" style="max-height: 600px;">
-                    </div>
-                </div>
-                <div class="reveal-right">
-                    <h3 class="font-serif text-2xl font-bold text-fg mb-6">郑剀元</h3>
-                    <p class="text-muted leading-relaxed mb-6">
-                        哈尔滨工业大学（深圳） · 未来设计学院 · 工业设计专业
-                    </p>
-                    <p class="text-muted leading-relaxed mb-8">
-                        哈尔滨工业大学（深圳）工业设计专业，FPS 深度游戏玩家，同时对各个品类游戏都感兴趣。以多个 AI 模型结合 Blender、Rhino 构建虚拟产品与视觉叙事，善于将 AI 工具与专业知识结合到工作当中，希望能在游戏行业中找到自己的热爱。作品曾展于深圳 Maker Faire 创客展、unfold 书展。
-                    </p>
-
-                    <!-- Timeline -->
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-4">
-                            <div class="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0"></div>
-                            <div>
-                                <p class="text-sm font-medium text-fg">腾讯科技（深圳）· 天美 J3 工作室</p>
-                                <p class="text-xs text-muted">游戏运营实习生 — 逆战未来（NZM）项目组</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0"></div>
-                            <div>
-                                <p class="text-sm font-medium text-fg">全国大学生计算机设计大赛</p>
-                                <p class="text-xs text-muted">国家三等奖 — 星磁晷曜</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0"></div>
-                            <div>
-                                <p class="text-sm font-medium text-fg">深圳 Maker Faire 创客展</p>
-                                <p class="text-xs text-muted">参展 — 智能娃娃心脏</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0"></div>
-                            <div>
-                                <p class="text-sm font-medium text-fg">深圳 unfold 书展</p>
-                                <p class="text-xs text-muted">参展 — Weird 梦核海报</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Experience Section ===== -->
-    <section id="experience" class="py-32 px-8 md:px-16 lg:px-24 relative">
-        <div class="max-w-7xl mx-auto">
-            <div class="relative mb-16">
-                <span class="section-number">02</span>
-                <h2 class="font-serif text-4xl md:text-5xl font-bold text-fg relative z-10">实习经历</h2>
-                <p class="text-muted mt-4 max-w-lg">从课堂到一线，用热爱敲开游戏行业的大门。</p>
-            </div>
-
-            <div class="bg-card rounded-2xl border border-border p-6 md:p-10 reveal">
-                <div class="flex flex-col md:flex-row md:items-start gap-8">
-                    <!-- 左侧：Logo -->
-                    <div class="flex flex-col items-center gap-6 md:w-48 flex-shrink-0">
-                        <div class="img-hover bg-bg rounded-xl overflow-hidden border border-border p-4">
-                            <img src="assets/images/tencent logo.png" alt="腾讯" class="w-28 h-auto object-contain mx-auto">
-                        </div>
-                        <div class="img-hover bg-bg rounded-xl overflow-hidden border border-border p-4">
-                            <img src="assets/images/NZM logo.png" alt="逆战未来 NZM" class="w-24 h-auto object-contain mx-auto">
-                        </div>
-                    </div>
-
-                    <!-- 右侧：内容 -->
-                    <div class="flex-1">
-                        <div class="flex flex-wrap items-center gap-3 mb-4">
-                            <h3 class="font-serif text-2xl font-bold text-fg">腾讯科技（深圳）有限公司</h3>
-                            <span class="px-3 py-1 rounded-full border border-accent/30 text-accent text-xs">游戏运营实习生</span>
-                        </div>
-                        <div class="flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted mb-6">
-                            <span><span class="text-accent font-mono mr-2">部门</span>天美 J3 工作室（琳琅天上）· NZM 项目组</span>
-                            <span><span class="text-accent font-mono mr-2">时间</span>2026/04 —— 至今</span>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">01</span>
-                                    <div class="w-px flex-1 bg-border mt-2"></div>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">商业化资源运营</p>
-                                    <p class="text-xs text-muted mt-1 leading-relaxed">负责逆战未来游戏商业化运营内容，对游戏内商业化资源的产出与投放进行相关工作支持。</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">02</span>
-                                    <div class="w-px flex-1 bg-border mt-2"></div>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">典藏金皮肤整理优化</p>
-                                    <p class="text-xs text-muted mt-1 leading-relaxed">负责典藏金皮肤的整理优化，把控商业化资源的质量与呈现。</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">03</span>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">IP 联动内容</p>
-                                    <p class="text-xs text-muted mt-1 leading-relaxed">参与 IP 联动相关内容，协同商业化资源的落地与上线。</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Works Section ===== -->
-    <section id="works" class="py-32 px-8 md:px-16 lg:px-24 relative">
-        <div class="max-w-7xl mx-auto">
-            <!-- Section title -->
-            <div class="relative mb-20">
-                <span class="section-number">03</span>
-                <h2 class="font-serif text-4xl md:text-5xl font-bold text-fg relative z-10">精选作品</h2>
-                <p class="text-muted mt-4 max-w-lg">精选作品，涵盖 AIGC 动画、实体交互装置、插画与工业设计。</p>
-            </div>
-
-            <!-- ===== Project 1: Dinosaur VS Mosquito ===== -->
-            <div id="project-dino" class="mb-40">
-                <div class="relative mb-10 reveal-left">
-                    <span class="text-accent font-sans text-sm tracking-widest uppercase">Project 01</span>
-                    <h3 class="font-serif text-3xl md:text-5xl font-bold text-fg mt-2">恐龙VS蚊子大作战</h3>
-                    <p class="text-muted mt-3">AIGC ＋ 剪映创作动画趣味短片 &nbsp;·&nbsp; 负责人 / 导演 / 剪辑</p>
-                </div>
-
-                <!-- 🎬 [位置Video-1] 恐龙VS蚊子——动画成片视频。
-                     将视频文件（mp4/webm）放入 portfolio/assets/videos/ 文件夹，
-                     然后修改下方 src 路径为 assets/videos/你的文件名.mp4
-                     推荐分辨率：1920×1080，文件大小控制在50MB以内 -->
-                <div class="mb-10 reveal">
-                    <div class="relative rounded-2xl overflow-hidden border border-border bg-card group" style="aspect-ratio: 16/9;">
-                        <!-- 替换下方 src 为你的视频文件路径 -->
-                        <video
-                            class="w-full h-full object-cover"
-                            controls
-                            preload="metadata"
-                            poster="assets/images/page4_X7.png"
-                            playsinline
-                        >
-                            <source src="assets/videos/dino-vs-mosquito.mp4" type="video/mp4">
-                        </video>
-                        <!-- 播放按钮装饰层（视频未播放时显示） -->
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300" id="videoPlayHint">
-                            <div class="w-20 h-20 rounded-full bg-accent/20 backdrop-blur-sm flex items-center justify-center border border-accent/40">
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="text-xs text-muted/50 mt-2">↑ 恐龙VS蚊子大作战 · 动画成片</p>
-                </div>
-
-                <!-- Process steps (vertical layout) -->
-                <div class="grid md:grid-cols-2 gap-8 items-start">
-                    <div class="space-y-6 reveal-left">
-                        <!-- 🖼️ [位置B-项目1左上] 恐龙VS蚊子——项目封面/主视觉图，建议用最有冲击力的画面。当前：page4_X7.png（恐龙VS蚊子故事封面） -->
-                        <div>
-                            <div class="img-hover">
-                                <img src="assets/images/page4_X7.png" alt="恐龙VS蚊子大作战" class="w-full rounded-xl object-cover" style="max-height: 400px;">
-                            </div>
-                        </div>
-                        <!-- 🖼️ [位置C-项目1左中] 恐龙VS蚊子——角色设计图，展示霸王龙和蚊子的角色形象。当前：page5_X4.png（角色设计稿） -->
-                        <div>
-                            <div class="img-hover">
-                                <img src="assets/images/page5_X4.png" alt="角色设计" class="w-full rounded-xl object-cover" style="max-height: 400px;">
-                            </div>
-                        </div>
-                        <!-- 🖼️ [位置D-项目1左下] 恐龙VS蚊子——AI上色效果对比图，展示SD上色前后的变化。当前：page7_X12.png（AI上色过程/效果） -->
-                        <div>
-                            <div class="img-hover">
-                                <img src="assets/images/page7_X12.png" alt="AI上色" class="w-full rounded-xl object-cover" style="max-height: 400px;">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="space-y-8 reveal-right">
-                        <!-- Story intro -->
-                        <div>
-                            <p class="text-muted leading-relaxed">
-                                采用二维动画类型，讲述一只霸王龙的日常生活屡次被一只爱拉小提琴的蚊子捣乱，导致捕猎失败、求偶受挫、午睡被扰，最终爆发蚊子 VS 霸王龙大战。
-                            </p>
-                            <p class="text-xs text-accent/80 leading-relaxed mt-3">
-                                运用「精美前情 + 线稿高潮」的叙事策略，本质是游戏过场动画 / CG 的情绪设计方法论。
-                            </p>
-                        </div>
-
-                        <!-- Step markers -->
-                        <div class="space-y-6">
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">01</span>
-                                    <div class="w-px flex-1 bg-border mt-2"></div>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">确定剧本概述</p>
-                                    <p class="text-xs text-muted mt-1">设定角色关系与故事冲突框架</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">02</span>
-                                    <div class="w-px flex-1 bg-border mt-2"></div>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">角色设计</p>
-                                    <p class="text-xs text-muted mt-1">AI 生成多版参考，最终确定手绘风格</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">03</span>
-                                    <div class="w-px flex-1 bg-border mt-2"></div>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">AI 分镜 + 手绘单帧</p>
-                                    <p class="text-xs text-muted mt-1">前后铺垫用有色图，高潮部分用线稿</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">04</span>
-                                    <div class="w-px flex-1 bg-border mt-2"></div>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">Stable Diffusion 上色</p>
-                                    <p class="text-xs text-muted mt-1">手绘草图 → AI 调试 → 粗处理 → 精处理</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div class="flex flex-col items-center">
-                                    <span class="text-accent font-mono text-xs">05</span>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-fg">后期剪辑成片</p>
-                                    <p class="text-xs text-muted mt-1">抠图、蒙版、特效、配音，最终出片</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 🖼️ [位置E-项目1右下] 恐龙VS蚊子——成片精彩帧/高潮截图，展示最终成片最精彩的画面。当前：page9_X4.png（成片精彩片段） -->
-                        <div class="img-hover">
-                            <img src="assets/images/page9_X4.png" alt="精彩片段" class="w-full rounded-xl object-cover" style="max-height: 300px;">
-                        </div>
-                        <p class="text-xs text-muted/50">课程小组作业优秀作品</p>
-
-                        <!-- AIGC Workflow -->
-                        <div class="mt-10 bg-card rounded-2xl p-6 border border-border">
-                            <p class="text-xs text-accent tracking-widest uppercase mb-4">本片 AIGC 工作流</p>
-                            <div class="flex flex-wrap items-center gap-3 justify-center text-sm">
-                                <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-fg">AI 分镜设计</span>
-                                <span class="text-accent">→</span>
-                                <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-fg">手绘单帧</span>
-                                <span class="text-accent">→</span>
-                                <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-fg">SD 上色</span>
-                                <span class="text-accent">→</span>
-                                <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-fg">后期剪辑</span>
-                                <span class="text-accent">→</span>
-                                <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-accent">成片 🎬</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== 典例分析 ===== -->
-                <div class="mt-16 reveal">
-                    <h4 class="font-serif text-2xl font-bold text-fg mb-2">典例分析</h4>
-                    <p class="text-sm text-muted mb-8">以高潮打斗片段为例，拆解从手绘草图到最终成帧的 AIGC 全流程。</p>
-
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <!-- Step 01: 手绘草图 -->
-                        <div class="group">
-                            <div class="relative bg-card rounded-xl border border-border overflow-hidden">
-                                <!-- 🖼️ [位置T-典例-手绘草图] 典例分析步骤1——手绘草图。当前：page8_X4.png -->
-                                <img src="assets/images/page8_X4.png" alt="手绘草图" class="w-full object-cover" style="max-height: 200px;">
-                                <div class="absolute top-3 left-3 px-2 py-1 rounded-md bg-bg/80 backdrop-blur-sm border border-border text-accent font-mono text-xs">01</div>
-                            </div>
-                            <div class="mt-3">
-                                <p class="text-sm font-medium text-fg">手绘草图</p>
-                                <p class="text-xs text-muted mt-1 leading-relaxed">根据确定的人物形象手绘草图，或让 AI 以黑白线稿风格生成参考图</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 02: AI 多次调试 -->
-                        <div class="group">
-                            <div class="relative bg-card rounded-xl border border-border overflow-hidden">
-                                <!-- 🖼️ [位置U-典例-AI调试] 典例分析步骤2——AI多次调试的过程帧。当前：page8_X10.png（调试过程截图） -->
-                                <img src="assets/images/page8_X10.png" alt="AI多次调试" class="w-full object-cover" style="max-height: 200px;">
-                                <div class="absolute top-3 left-3 px-2 py-1 rounded-md bg-bg/80 backdrop-blur-sm border border-border text-accent font-mono text-xs">02</div>
-                            </div>
-                            <div class="mt-3">
-                                <p class="text-sm font-medium text-fg">AI 多次调试</p>
-                                <p class="text-xs text-muted mt-1 leading-relaxed">最终提示词：保持黑白手绘画风不变，运镜是放大到霸王龙整个巨口占据画面，有发出吼叫特效非常夸张，然后闭上嘴巴</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 03: 粗处理 -->
-                        <div class="group">
-                            <div class="relative bg-card rounded-xl border border-border overflow-hidden">
-                                <!-- 🖼️ [位置V-典例-粗处理] 典例分析步骤3——AI视频粗处理。当前：page8_X15.png -->
-                                <img src="assets/images/page8_X15.png" alt="粗处理" class="w-full object-cover" style="max-height: 200px;">
-                                <div class="absolute top-3 left-3 px-2 py-1 rounded-md bg-bg/80 backdrop-blur-sm border border-border text-accent font-mono text-xs">03</div>
-                            </div>
-                            <div class="mt-3">
-                                <p class="text-sm font-medium text-fg">粗处理</p>
-                                <p class="text-xs text-muted mt-1 leading-relaxed">AI 高清图片，将视频倒放等初步处理获得的 AI 视频（为达到理想效果可尝试逆向思维模式生成视频）</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 04: 精处理 -->
-                        <div class="group">
-                            <div class="relative bg-card rounded-xl border border-border overflow-hidden">
-                                <!-- 🖼️ [位置W-典例-精处理] 典例分析步骤4——最终精处理成帧。当前：page8_X16.png -->
-                                <img src="assets/images/page8_X16.png" alt="精处理" class="w-full object-cover" style="max-height: 200px;">
-                                <div class="absolute top-3 left-3 px-2 py-1 rounded-md bg-bg/80 backdrop-blur-sm border border-border text-accent font-mono text-xs">04</div>
-                            </div>
-                            <div class="mt-3">
-                                <p class="text-sm font-medium text-fg">精处理</p>
-                                <p class="text-xs text-muted mt-1 leading-relaxed">通过抠图、蒙版、特效配音等实现预期效果</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== Project 2: 星磁晷曜 ===== -->
-            <div id="project-sundial" class="mb-40">
-                <div class="relative mb-10 reveal-right">
-                    <span class="text-accent font-sans text-sm tracking-widest uppercase">Project 02</span>
-                    <h3 class="font-serif text-3xl md:text-5xl font-bold text-fg mt-2">星磁晷曜</h3>
-                    <p class="text-muted mt-3">融合古天文纹饰的亚克力磁控日晷式时间装置 &nbsp;·&nbsp; 组长 / 系统策划 / 技术美术 &nbsp;·&nbsp; <span class="text-accent">全国大学生计算机设计大赛 国三</span></p>
-                </div>
-
-                <!-- 项目简介 -->
-                <div class="max-w-3xl mb-12 reveal">
-                    <p class="text-muted leading-relaxed mb-4">
-                        星磁晷曜是一款以日晷为前身的光影与磁力交互的时间展示装置，融入现代元素，再现古人智慧。通过微控制器编程控制 LED 灯带，实现类似日晷的功能。电磁体驱动铁粉做圆周流动，数字随时间变化显现又消失，呈现时间流动的主题。
-                    </p>
-                    <div class="flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted">
-                        <span><span class="text-accent font-mono mr-2">核心</span>Arduino / C 语言 / LED 灯带 / 电磁体</span>
-                        <span><span class="text-accent font-mono mr-2">材质</span>透明树脂 / 渐变亚克力 / 铁粉流体</span>
-                        <span><span class="text-accent font-mono mr-2">迭代</span>3 代材质方案迭代</span>
-                    </div>
-                </div>
-
-                <!-- ===== 设计草图 ===== -->
-                <div class="reveal mb-16">
-                    <h4 class="font-serif text-2xl font-bold text-fg mb-6">设计草图</h4>
-                    <!-- 🖼️ page12_X8.png 1937×642 超宽横幅 -->
-                    <div class="img-hover bg-card rounded-xl overflow-hidden border border-border">
-                        <div class="flex items-center justify-center">
-                            <img src="assets/images/page12_X8.png" alt="设计草图" class="w-full object-contain" style="max-height: 400px;">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== 效果图展示：根据图片实际比例布局 ===== -->
-                <div class="reveal">
-                    <!-- Row 1: 主视觉（2048×1152 宽横幅）+ 竖图（645×989）+ 近正方形（718×618）-->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-4">
-                        <!-- 🖼️ page10_X5.png 2048×1152 宽横幅 - 占7列 -->
-                        <div class="md:col-span-7 img-hover bg-card rounded-xl overflow-hidden border border-border">
-                            <div class="flex items-center">
-                                <img src="assets/images/page10_X5.png" alt="星磁晷曜主视觉" class="w-full object-contain" style="max-height: 500px;">
-                            </div>
-                        </div>
-                        <!-- 右侧两竖排 -->
-                        <div class="md:col-span-5 flex flex-col gap-4">
-                            <!-- 🖼️ page15_X14.png 645×989 竖图 - 占上半 -->
-                            <div class="img-hover bg-card rounded-xl overflow-hidden border border-border flex-1">
-                                <div class="flex items-center justify-center" style="min-height: 180px;">
-                                    <img src="assets/images/page15_X14.png" alt="铁粉磁力流动" class="object-contain" style="max-height: 320px;">
-                                </div>
-                            </div>
-                            <!-- 🖼️ page15_X10.png 718×618 近正方形 - 占下半 -->
-                            <div class="img-hover bg-card rounded-xl overflow-hidden border border-border flex-1">
-                                <div class="flex items-center justify-center" style="min-height: 160px;">
-                                    <img src="assets/images/page15_X10.png" alt="日晷面板细节" class="object-contain" style="max-height: 260px;">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Row 2: 中间3张图均匀排列 -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                        <!-- 🖼️ page15_X12.png 367×495 小竖图 -->
-                        <div class="img-hover bg-card rounded-xl overflow-hidden border border-border">
-                            <div class="flex items-center justify-center" style="min-height: 220px;">
-                                <img src="assets/images/page15_X12.png" alt="LED 发光效果" class="object-contain" style="max-height: 220px;">
-                            </div>
-                        </div>
-
-                        <!-- 🖼️ page15_X16.png 563×290 宽扁图 -->
-                        <div class="img-hover bg-card rounded-xl overflow-hidden border border-border">
-                            <div class="flex items-center justify-center" style="min-height: 220px;">
-                                <img src="assets/images/page15_X16.png" alt="侧面视角" class="object-contain" style="max-height: 220px; max-width: 100%;">
-                            </div>
-                        </div>
-
-                        <!-- 🖼️ page15_X20.png 1024×576 宽横图 -->
-                        <div class="img-hover bg-card rounded-xl overflow-hidden border border-border">
-                            <div class="flex items-center justify-center" style="min-height: 220px;">
-                                <img src="assets/images/page15_X20.png" alt="效果呈现全景" class="object-contain" style="max-height: 220px; max-width: 100%;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== 元素细节 ===== -->
-                <div class="reveal mb-16 mt-16">
-                    <h4 class="font-serif text-2xl font-bold text-fg mb-6">元素细节</h4>
-                    <!-- 🖼️ page14_X9.png 768×1086 竖图 + page14_X11.png 768×549 横图 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="img-hover bg-card rounded-xl overflow-hidden border border-border">
-                            <div class="flex items-center justify-center" style="min-height: 300px;">
-                                <img src="assets/images/page14_X9.png" alt="天文纹饰细节" class="object-contain" style="max-height: 300px;">
-                            </div>
-                        </div>
-                        <div class="img-hover bg-card rounded-xl overflow-hidden border border-border">
-                            <div class="flex items-center justify-center" style="min-height: 300px;">
-                                <img src="assets/images/page14_X11.png" alt="电磁结构细节" class="object-contain" style="max-height: 300px; max-width: 100%;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== 结构分析 ===== -->
-                <div class="reveal">
-                    <h4 class="font-serif text-2xl font-bold text-fg mb-6">结构分析</h4>
-                    <div class="flex flex-col md:flex-row gap-8 items-start">
-                        <!-- 左侧：文字解析 -->
-                        <div class="md:w-1/2 space-y-0">
-                            <div class="bg-card rounded-2xl border border-border divide-y divide-border">
-                                <!-- 模块 1: LED灯模块 -->
-                                <div class="p-5 flex gap-3 items-start">
-                                    <span class="w-7 h-7 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent font-mono text-xs flex-shrink-0 mt-0.5">01</span>
-                                    <div>
-                                        <p class="text-sm font-medium text-fg mb-1.5">LED 灯模块</p>
-                                        <p class="text-xs text-muted leading-relaxed">
-                                            使用微控制器通过 C 语言编程控制 LED 灯带，实现类似日晷的功能。每 12 分钟让一组 3 个连续的 LED 亮起并前移，模拟太阳光的移动。独立光学系统取代被动外置环境光源，赋予装置室内空间使用场景。
-                                        </p>
-                                    </div>
-                                </div>
-                                <!-- 模块 2: 流体灌注模块 -->
-                                <div class="p-5 flex gap-3 items-start">
-                                    <span class="w-7 h-7 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent font-mono text-xs flex-shrink-0 mt-0.5">02</span>
-                                    <div>
-                                        <p class="text-sm font-medium text-fg mb-1.5">流体灌注模块</p>
-                                        <p class="text-xs text-muted leading-relaxed">
-                                            表盘设计成中空形制，灌注流体，通过电磁体驱动铁粉做圆周流动。数字随时间变化显现又消失，呈现时间流动的主题。
-                                        </p>
-                                    </div>
-                                </div>
-                                <!-- 模块 3: 主控模块 -->
-                                <div class="p-5 flex gap-3 items-start">
-                                    <span class="w-7 h-7 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent font-mono text-xs flex-shrink-0 mt-0.5">03</span>
-                                    <div>
-                                        <p class="text-sm font-medium text-fg mb-1.5">主控模块</p>
-                                        <p class="text-xs text-muted leading-relaxed">
-                                            通过主控电路板同时控制两个视觉表现处，月亮框架连接表盘处主控中心，协同舵机、磁铁与灯光的运动。
-                                        </p>
-                                    </div>
-                                </div>
-                                <!-- 模块 4: 亚克力表盘设计 -->
-                                <div class="p-5 flex gap-3 items-start">
-                                    <span class="w-7 h-7 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent font-mono text-xs flex-shrink-0 mt-0.5">04</span>
-                                    <div>
-                                        <p class="text-sm font-medium text-fg mb-1.5">亚克力表盘设计</p>
-                                        <p class="text-xs text-muted leading-relaxed">
-                                            将刻度与颜色分成两个模块再相加。结合"线性"元素与中国山水画构成，以白描工笔山水的形式存在，做到保持色彩多样性的同时保持刻度清晰性。
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- 右侧：结构示意图 -->
-                        <div class="md:w-1/2">
-                            <div class="sticky top-28">
-                                <!-- 🖼️ page13_X6.png 1187×1187 正方形 -->
-                                <div class="img-hover bg-card rounded-2xl overflow-hidden border border-border" style="aspect-ratio: 1/1;">
-                                    <div class="flex items-center justify-center w-full" style="height: calc(100% - 40px);">
-                                        <img src="assets/images/page13_X6.png" alt="结构分解图" class="w-full h-full object-contain p-4">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== Other Works: Bento Grid ===== -->
-            <div id="project-more">
-                <div class="relative mb-10">
-                    <span class="text-accent font-sans text-sm tracking-widest uppercase">Project 03</span>
-                    <h3 class="font-serif text-3xl md:text-4xl font-bold text-fg mt-2">More Works</h3>
-                </div>
-
-                <div class="bento-grid reveal-scale">
-                    <!-- 智能娃娃心脏 - span 2 columns -->
-                    <div class="bento-item span-2 row-2 p-8 flex flex-col justify-between" onclick="openModal('heart')">
-                        <div>
-                            <span class="text-xs text-accent tracking-widest uppercase">Maker Faire 深圳</span>
-                            <h4 class="font-serif text-2xl md:text-3xl font-bold text-fg mt-3 mb-4">智能娃娃心脏</h4>
-                            <p class="text-sm text-muted leading-relaxed">
-                                内置 Arduino 编程，使心脏可以模拟真实心跳，以及根据语音互动发出相应角色的语音。
-                                放置在娃娃内部，赋予娃娃"生命"。
-                            </p>
-                        </div>
-                        <!-- 🖼️ [位置J-卡片大图] 智能娃娃心脏——装置完整照片/实物展示。3:4竖图 -->
-                        <div class="mt-6 img-hover bg-bg rounded-xl overflow-hidden">
-                            <div class="flex items-center justify-center" style="aspect-ratio: 3/4;">
-                                <img src="assets/images/page16_X4.png" alt="智能娃娃心脏" class="h-full object-contain">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Weird 梦核海报 -->
-                    <div class="bento-item p-6 flex flex-col justify-between" onclick="openModal('weird')">
-                        <div>
-                            <span class="text-xs text-accent tracking-widest uppercase">unfold 书展</span>
-                            <h4 class="font-serif text-xl font-bold text-fg mt-3">Weird 梦核海报</h4>
-                        </div>
-                        <!-- 🖼️ [位置K-卡片小图1] Weird梦核海报——代表作。3:4竖图 -->
-                        <div class="mt-4 img-hover bg-bg rounded-xl overflow-hidden">
-                            <div class="flex items-center justify-center" style="aspect-ratio: 3/4;">
-                                <img src="assets/images/page16_X9.png" alt="Weird海报" class="h-full object-contain">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- More weird posters -->
-                    <div class="bento-item span-2 p-6 flex gap-4" onclick="openModal('weird')">
-                        <!-- 🖼️ [位置N-卡片横排左] Weird梦核海报——其他海报作品1。3:4竖图 -->
-                        <div class="img-hover flex-1 bg-bg rounded-xl overflow-hidden">
-                            <div class="flex items-center justify-center" style="aspect-ratio: 3/4;">
-                                <img src="assets/images/page16_X10.png" alt="海报1" class="h-full object-contain">
-                            </div>
-                        </div>
-                        <!-- 🖼️ [位置O-卡片横排右] Weird梦核海报——其他海报作品2。3:4竖图 -->
-                        <div class="img-hover flex-1 bg-bg rounded-xl overflow-hidden">
-                            <div class="flex items-center justify-center" style="aspect-ratio: 3/4;">
-                                <img src="assets/images/page16_X12.png" alt="海报2" class="h-full object-contain">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== 时光机 + 展板 并列板块 ===== -->
-                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
-                    <!-- 时光机外观设计 -->
-                    <div class="bg-card rounded-2xl border border-border overflow-hidden cursor-pointer transition-all duration-300 hover:border-accent/40 hover:-translate-y-1" onclick="openModal('timemachine')">
-                        <div class="p-6">
-                            <span class="text-xs text-accent tracking-widest uppercase">课程作业</span>
-                            <h4 class="font-serif text-2xl font-bold text-fg mt-3 mb-2">时光机外观设计</h4>
-                            <p class="text-sm text-muted leading-relaxed">制造工艺试验课程中对"时光机"外观的工业设计改造</p>
-                        </div>
-                        <div class="px-6 pb-6">
-                            <div class="img-hover bg-bg rounded-xl overflow-hidden">
-                                <div class="flex items-center justify-center" style="aspect-ratio: 1.414/1;">
-                                    <img src="assets/images/page17_X4.png" alt="时光机" class="w-full object-contain">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 小组作业展板 -->
-                    <div class="bg-card rounded-2xl border border-border overflow-hidden cursor-pointer transition-all duration-300 hover:border-accent/40 hover:-translate-y-1" onclick="openModal('board')">
-                        <div class="p-6">
-                            <span class="text-xs text-accent tracking-widest uppercase">课程作业</span>
-                            <h4 class="font-serif text-2xl font-bold text-fg mt-3 mb-2">展板制作</h4>
-                            <p class="text-sm text-muted leading-relaxed">制造工艺试验课程 · 小组作业展板设计与排版</p>
-                        </div>
-                        <div class="px-6 pb-6">
-                            <div class="img-hover bg-bg rounded-xl overflow-hidden">
-                                <div class="flex items-center justify-center" style="aspect-ratio: 1.414/1;">
-                                    <img src="assets/images/page18_X7.png" alt="小组作业展板" class="w-full object-contain">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== 调研分析 ===== -->
-                <div id="project-research" class="mt-20 reveal">
-                    <div class="relative mb-10">
-                        <span class="text-accent font-sans text-sm tracking-widest uppercase">Research 04</span>
-                        <h3 class="font-serif text-3xl md:text-4xl font-bold text-fg mt-2">调研分析</h3>
-                        <p class="text-muted mt-3 max-w-lg">从商业化运营视角拆解游戏联动活动。</p>
-                    </div>
-
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <!-- CFM × 灵笼联动 -->
-                        <a href="CFM灵笼联动分析.html" target="_blank" rel="noopener" class="block group bg-card rounded-2xl border border-border overflow-hidden transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                            <div class="bg-bg relative">
-                                <div class="flex items-center justify-center" style="aspect-ratio: 16/9;">
-                                    <img src="assets/images/cfm/cfm-01.jpg" alt="CFM × 灵笼联动" class="w-full h-full object-cover">
-                                </div>
-                            </div>
-                            <div class="p-8">
-                                <span class="text-xs text-accent tracking-widest uppercase">游戏商业化运营 · 联动活动拆解</span>
-                                <h4 class="font-serif text-2xl font-bold text-fg mt-3 mb-4">CFM × 灵笼联动 商业化拆解</h4>
-                                <p class="text-sm text-muted leading-relaxed mb-6">
-                                    以《灵笼》联动版本「腥荭之潮」为样本，从导览、资源、玩法、售卖、赠送、舆论六大维度，完整拆解一场游戏商业化联动活动的策划逻辑与落地细节。
-                                </p>
-                                <div class="flex flex-wrap gap-2 mb-6">
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">双夺宝池</span>
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">白月魁角色</span>
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">王者白虎套</span>
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">生化模式重构</span>
-                                </div>
-                                <span class="inline-flex items-center gap-2 text-accent text-sm font-medium">
-                                    阅读完整分析报告
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                                </span>
-                            </div>
-                        </a>
-
-                        <!-- 和平精英 × 斩神联动 -->
-                        <a href="和平精英斩神联动-商业化报告.html" target="_blank" rel="noopener" class="block group bg-card rounded-2xl border border-border overflow-hidden transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                            <div class="bg-bg relative">
-                                <div class="flex items-center justify-center" style="aspect-ratio: 16/9;">
-                                    <img src="assets/images/zhanshen/zs-01.jpg" alt="和平精英 × 斩神联动" class="w-full h-full object-cover">
-                                </div>
-                            </div>
-                            <div class="p-8">
-                                <span class="text-xs text-accent tracking-widest uppercase">游戏商业化运营 · 联动活动调研</span>
-                                <h4 class="font-serif text-2xl font-bold text-fg mt-3 mb-4">和平精英 × 斩神联动 内容调研</h4>
-                                <p class="text-sm text-muted leading-relaxed mb-6">
-                                    以《斩神之凡尘神域》联动为样本，拆解联动内容、双奖池规则与价格估算，推演玩家拿大奖的碎片兑换区间，并结合玩家舆情分析商业化设计的得失。
-                                </p>
-                                <div class="flex flex-wrap gap-2 mb-6">
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">双奖池规则</span>
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">价格估算</span>
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">碎片兑换区间</span>
-                                    <span class="px-3 py-1.5 bg-bg rounded-lg border border-border text-xs text-fg">玩家舆情分析</span>
-                                </div>
-                                <span class="inline-flex items-center gap-2 text-accent text-sm font-medium">
-                                    阅读完整分析报告
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                                </span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Skills Section ===== -->
-    <section id="skills" class="py-32 px-8 md:px-16 lg:px-24 relative">
-        <div class="max-w-6xl mx-auto">
-            <div class="relative mb-16">
-                <span class="section-number">04</span>
-                <h2 class="font-serif text-4xl md:text-5xl font-bold text-fg relative z-10">技能</h2>
-                <p class="text-muted mt-4 max-w-lg">从创意到落地，用技术为设计赋能。</p>
-            </div>
-
-            <div class="space-y-10 reveal">
-                <!-- Group 1: AIGC 创作引擎 -->
-                <div class="bg-card rounded-2xl border border-border p-6 md:p-8">
-                    <div class="flex items-center gap-3 mb-6">
-                        <span class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-lg">🤖</span>
-                        <div>
-                            <h3 class="text-fg font-bold text-lg">AIGC 创作引擎</h3>
-                            <p class="text-xs text-muted">AI 图像 · AI 视频 · AI 编程 · AI 协作</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag"><span class="tag-emoji">🎨</span>Stable Diffusion</span>
-                        <span class="skill-tag"><span class="tag-emoji">✨</span>Midjourney</span>
-                        <span class="skill-tag"><span class="tag-emoji">🎬</span>即梦</span>
-                        <span class="skill-tag"><span class="tag-emoji">🦋</span>可灵</span>
-                        <span class="skill-tag"><span class="tag-emoji">🦞</span>WorkBuddy</span>
-                        <span class="skill-tag"><span class="tag-emoji">🦀</span>OpenClaw</span>
-                        <span class="skill-tag"><span class="tag-emoji">💻</span>Trae</span>
-                        <span class="skill-tag"><span class="tag-emoji">🧠</span>Kimi</span>
-                        <span class="skill-tag"><span class="tag-emoji">🤝</span>Coze</span>
-                        <span class="skill-tag"><span class="tag-emoji">🔮</span>Tripo</span>
-                        <span class="skill-tag"><span class="tag-emoji">☁️</span>阿里云 AI</span>
-                        <span class="skill-tag"><span class="tag-emoji">📝</span>AI 提示词工程</span>
-                    </div>
-                </div>
-
-                <!-- Group 2: 设计与建模 -->
-                <div class="bg-card rounded-2xl border border-border p-6 md:p-8">
-                    <div class="flex items-center gap-3 mb-6">
-                        <span class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-lg">🎨</span>
-                        <div>
-                            <h3 class="text-fg font-bold text-lg">设计与建模</h3>
-                            <p class="text-xs text-muted">工业设计 · 3D 建模 · 渲染 · 交互原型</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag"><span class="tag-emoji">🦏</span>Rhino</span>
-                        <span class="skill-tag"><span class="tag-emoji">🧊</span>Blender</span>
-                        <span class="skill-tag"><span class="tag-emoji">💡</span>KeyShot</span>
-                        <span class="skill-tag"><span class="tag-emoji">🌀</span>C4D</span>
-                        <span class="skill-tag"><span class="tag-emoji">🎮</span>Unity</span>
-                        <span class="skill-tag"><span class="tag-emoji">🎯</span>Figma</span>
-                        <span class="skill-tag"><span class="tag-emoji">🖌️</span>Photoshop</span>
-                        <span class="skill-tag"><span class="tag-emoji">📄</span>Canva</span>
-                        <span class="skill-tag"><span class="tag-emoji">📐</span>CAD</span>
-                        <span class="skill-tag"><span class="tag-emoji">✏️</span>手绘速写</span>
-                        <span class="skill-tag"><span class="tag-emoji">📏</span>工程制图</span>
-                        <span class="skill-tag"><span class="tag-emoji">🔧</span>产品造型设计</span>
-                    </div>
-                </div>
-
-                <!-- Group 3: 动态影像 -->
-                <div class="bg-card rounded-2xl border border-border p-6 md:p-8">
-                    <div class="flex items-center gap-3 mb-6">
-                        <span class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-lg">🎬</span>
-                        <div>
-                            <h3 class="text-fg font-bold text-lg">动态影像</h3>
-                            <p class="text-xs text-muted">视频剪辑 · 特效合成 · 后期制作</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag"><span class="tag-emoji">🎞️</span>Premiere</span>
-                        <span class="skill-tag"><span class="tag-emoji">✂️</span>剪映专业版</span>
-                        <span class="skill-tag"><span class="tag-emoji">🎞️</span>AIGC 动画全流程</span>
-                        <span class="skill-tag"><span class="tag-emoji">📋</span>分镜设计</span>
-                    </div>
-                </div>
-
-                <!-- Group 4: 硬件与开发 -->
-                <div class="bg-card rounded-2xl border border-border p-6 md:p-8">
-                    <div class="flex items-center gap-3 mb-6">
-                        <span class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-lg">⚡</span>
-                        <div>
-                            <h3 class="text-fg font-bold text-lg">硬件与开发</h3>
-                            <p class="text-xs text-muted">嵌入式编程 · 交互装置 · 快速原型</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag"><span class="tag-emoji">🔌</span>Arduino</span>
-                        <span class="skill-tag"><span class="tag-emoji">⌨️</span>C 语言</span>
-                        <span class="skill-tag"><span class="tag-emoji">🧩</span>Mind+</span>
-                        <span class="skill-tag"><span class="tag-emoji">🖨️</span>拓竹 3D 打印</span>
-                        <span class="skill-tag"><span class="tag-emoji">📌</span>Miro 协作</span>
-                        <span class="skill-tag"><span class="tag-emoji">💡</span>LED 灯带控制</span>
-                        <span class="skill-tag"><span class="tag-emoji">🧲</span>电磁体驱动</span>
-                    </div>
-                </div>
-
-                <!-- Language & Awards -->
-                <div class="flex flex-wrap items-center gap-6 pt-4">
-                    <div class="flex items-center gap-2 text-sm text-muted">
-                        <span class="text-accent text-lg">🌐</span>
-                        <span>英语六级 (CET-6)</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-sm text-muted">
-                        <span class="text-accent text-lg">🎓</span>
-                        <span>全国大学生计算机设计大赛 国三（队长）</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-sm text-muted">
-                        <span class="text-accent text-lg">🏅</span>
-                        <span>哈工大学院工作奖学金</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== 游戏经历 ===== -->
-        <div class="max-w-6xl mx-auto mt-20">
-            <div class="relative mb-10">
-                <h3 class="font-serif text-3xl md:text-4xl font-bold text-fg">游戏经历</h3>
-                <p class="text-muted mt-3 max-w-lg">FPS 深度玩家，同时对各个品类游戏都保持热情与探索。</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
-                <!-- 三角洲行动 -->
-                <div class="bg-card rounded-xl border border-border p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="text-lg">🎯</span>
-                        <p class="text-sm font-bold text-fg">三角洲行动</p>
-                    </div>
-                    <p class="text-2xl font-bold text-accent mb-3">1500h</p>
-                    <div class="space-y-1.5 text-xs">
-                        <p class="text-muted"><span class="text-fg">段位</span> · 多赛季三角洲巅峰</p>
-                        <p class="text-muted"><span class="text-fg">充值</span> · 4000+</p>
-                    </div>
-                </div>
-                <!-- 无畏契约 -->
-                <div class="bg-card rounded-xl border border-border p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="text-lg">🔫</span>
-                        <p class="text-sm font-bold text-fg">无畏契约</p>
-                    </div>
-                    <p class="text-2xl font-bold text-accent mb-3">1000h</p>
-                    <div class="space-y-1.5 text-xs">
-                        <p class="text-muted"><span class="text-fg">段位</span> · 最高钻石</p>
-                        <p class="text-muted"><span class="text-fg">充值</span> · 3000+</p>
-                    </div>
-                </div>
-                <!-- 金铲铲之战 -->
-                <div class="bg-card rounded-xl border border-border p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="text-lg">♟️</span>
-                        <p class="text-sm font-bold text-fg">金铲铲之战</p>
-                    </div>
-                    <p class="text-2xl font-bold text-accent mb-3">4000h</p>
-                    <div class="space-y-1.5 text-xs">
-                        <p class="text-muted"><span class="text-fg">段位</span> · 多赛季大师</p>
-                        <p class="text-muted"><span class="text-fg">充值</span> · 1w+</p>
-                    </div>
-                </div>
-                <!-- Dark and Darker -->
-                <div class="bg-card rounded-xl border border-border p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="text-lg">⚔️</span>
-                        <p class="text-sm font-bold text-fg">Dark and Darker</p>
-                    </div>
-                    <p class="text-2xl font-bold text-accent mb-3">2000h</p>
-                    <div class="space-y-1.5 text-xs">
-                        <p class="text-muted"><span class="text-fg">成就</span> · 全 Boss 精通</p>
-                    </div>
-                </div>
-                <!-- 王者万象棋 -->
-                <div class="bg-card rounded-xl border border-border p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="text-lg">👑</span>
-                        <p class="text-sm font-bold text-fg">王者万象棋</p>
-                    </div>
-                    <p class="text-2xl font-bold text-accent mb-3">1700<span class="text-sm">分</span></p>
-                    <div class="space-y-1.5 text-xs">
-                        <p class="text-muted"><span class="text-fg">段位</span> · 王者 1700 分</p>
-                        <p class="text-muted"><span class="text-fg">充值</span> · 2000+</p>
-                    </div>
-                </div>
-                <!-- 英雄联盟手游 -->
-                <div class="bg-card rounded-xl border border-border p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="text-lg">🏆</span>
-                        <p class="text-sm font-bold text-fg">英雄联盟手游</p>
-                    </div>
-                    <p class="text-2xl font-bold text-accent mb-3">500h</p>
-                    <div class="space-y-1.5 text-xs">
-                        <p class="text-muted"><span class="text-fg">段位</span> · 最高宗师</p>
-                    </div>
-                </div>
-                <!-- 绝区零 -->
-                <div class="bg-card rounded-xl border border-border p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="text-lg">🎮</span>
-                        <p class="text-sm font-bold text-fg">绝区零</p>
-                    </div>
-                    <p class="text-2xl font-bold text-accent mb-3">开服</p>
-                    <div class="space-y-1.5 text-xs">
-                        <p class="text-muted"><span class="text-fg">身份</span> · 开服玩家</p>
-                        <p class="text-muted"><span class="text-fg">充值</span> · 3000+</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Contact Section ===== -->
-    <section id="contact" class="py-32 px-8 md:px-16 lg:px-24 relative">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="relative mb-12">
-                <span class="section-number" style="left: 50%; transform: translateX(-50%);">05</span>
-                <h2 class="font-serif text-4xl md:text-5xl font-bold text-fg relative z-10">联系我</h2>
-            </div>
-
-            <p class="text-muted mb-16 max-w-md mx-auto reveal">
-                如果对我的作品感兴趣，或有合作想法，欢迎随时联系。
-            </p>
-
-            <div class="grid sm:grid-cols-3 gap-6 reveal-scale">
-                <div class="contact-card p-8 flex flex-col items-center gap-3">
-                    <span class="text-2xl">📧</span>
-                    <span class="text-xs text-muted tracking-widest uppercase">Email</span>
-                    <a href="mailto:2889691772@qq.com" class="text-fg hover:text-accent transition-colors text-sm">2889691772@qq.com</a>
-                </div>
-                <div class="contact-card p-8 flex flex-col items-center gap-3">
-                    <span class="text-2xl">📱</span>
-                    <span class="text-xs text-muted tracking-widest uppercase">Phone</span>
-                    <a href="tel:13802309660" class="text-fg hover:text-accent transition-colors text-sm">138 0230 9660</a>
-                </div>
-                <div class="contact-card p-8 flex flex-col items-center gap-3">
-                    <span class="text-2xl">💬</span>
-                    <span class="text-xs text-muted tracking-widest uppercase">WeChat</span>
-                    <span class="text-fg text-sm">zky-0vO_</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Footer ===== -->
-    <footer class="py-8 px-8 border-t border-border">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <p class="text-xs text-muted">© 2026 郑剀元 &nbsp;·&nbsp; Design Portfolio</p>
-            <p class="text-xs text-muted/50">哈尔滨工业大学 · 未来设计学院 · 工业设计</p>
-        </div>
-    </footer>
-
-    <!-- ===== Project Detail Modals ===== -->
-    <div class="modal-overlay" id="modal-heart">
-        <div class="modal-content">
-            <div class="flex justify-between items-start mb-8">
-                <div>
-                    <span class="text-xs text-accent tracking-widest uppercase">Maker Faire 深圳</span>
-                    <h3 class="font-serif text-3xl font-bold text-fg mt-2">智能娃娃心脏</h3>
-                </div>
-                <button onclick="closeModal('heart')" class="text-muted hover:text-fg text-2xl leading-none">&times;</button>
-            </div>
-            <div class="space-y-6">
-                <!-- 🖼️ [位置P-弹窗-娃娃心脏] 智能娃娃心脏弹窗大图。当前：page16_X4.png -->
-                <div class="img-hover">
-                    <img src="assets/images/page16_X4.png" alt="智能娃娃心脏" class="w-full rounded-xl">
-                </div>
-                <p class="text-muted leading-relaxed">
-                    内置 Arduino 编程使心脏可以模拟真实心跳，以及根据语音互动和提前编译好的语句发出相应角色的语音，放置在娃娃内部赋予娃娃"生命"。
-                </p>
-                <p class="text-muted leading-relaxed">
-                    参展深圳 Maker Faire 创客展，探索情感化交互与实体装置的结合。
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="modal-weird">
-        <div class="modal-content">
-            <div class="flex justify-between items-start mb-8">
-                <div>
-                    <span class="text-xs text-accent tracking-widest uppercase">深圳 unfold 书展</span>
-                    <h3 class="font-serif text-3xl font-bold text-fg mt-2">Weird 梦核海报</h3>
-                </div>
-                <button onclick="closeModal('weird')" class="text-muted hover:text-fg text-2xl leading-none">&times;</button>
-            </div>
-            <div class="space-y-6">
-                <div class="grid grid-cols-2 gap-4">
-                    <!-- 🖼️ [位置Q-弹窗-海报2×2] Weird梦核海报弹窗组图。当前：page16_X9/X10/X11/X12.png -->
-                    <div class="img-hover"><img src="assets/images/page16_X9.png" alt="海报1" class="w-full rounded-xl"></div>
-                    <div class="img-hover"><img src="assets/images/page16_X10.png" alt="海报2" class="w-full rounded-xl"></div>
-                    <div class="img-hover"><img src="assets/images/page16_X11.png" alt="海报3" class="w-full rounded-xl"></div>
-                    <div class="img-hover"><img src="assets/images/page16_X12.png" alt="海报4" class="w-full rounded-xl"></div>
-                </div>
-                <p class="text-muted leading-relaxed">
-                    一系列和队友创作的 "Weird 梦核" 主题插画，参展深圳 unfold 书展。探索超现实视觉叙事与情感化表达。
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="modal-timemachine">
-        <div class="modal-content">
-            <div class="flex justify-between items-start mb-8">
-                <div>
-                    <span class="text-xs text-accent tracking-widest uppercase">课程作业</span>
-                    <h3 class="font-serif text-3xl font-bold text-fg mt-2">时光机外观设计</h3>
-                </div>
-                <button onclick="closeModal('timemachine')" class="text-muted hover:text-fg text-2xl leading-none">&times;</button>
-            </div>
-            <div class="space-y-6">
-                <!-- 🖼️ [位置R-弹窗-时光机] 时光机弹窗主图 -->
-                <div class="img-hover">
-                    <img src="assets/images/page17_X4.png" alt="时光机" class="w-full rounded-xl">
-                </div>
-                <p class="text-muted leading-relaxed">
-                    制造工艺试验课程中对"时光机"外观的工业设计改造，探索形态语言与功能表达。
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="modal-board">
-        <div class="modal-content">
-            <div class="flex justify-between items-start mb-8">
-                <div>
-                    <span class="text-xs text-accent tracking-widest uppercase">课程作业</span>
-                    <h3 class="font-serif text-3xl font-bold text-fg mt-2">展板制作</h3>
-                </div>
-                <button onclick="closeModal('board')" class="text-muted hover:text-fg text-2xl leading-none">&times;</button>
-            </div>
-            <div class="space-y-6">
-                <!-- 🖼️ [位置S-弹窗-展板] 展板弹窗组图 -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="img-hover"><img src="assets/images/page18_X7.png" alt="展板1" class="w-full rounded-xl"></div>
-                    <div class="img-hover"><img src="assets/images/page18_X8.png" alt="展板2" class="w-full rounded-xl"></div>
-                </div>
-                <p class="text-muted leading-relaxed">
-                    制造工艺试验课程 · 小组作业展板设计与排版，呈现设计过程与最终方案。
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== JavaScript ===== -->
-    <script>
-        // ===== GSAP Animations =====
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Hero text reveal
-        window.addEventListener('load', () => {
-            const tl = gsap.timeline({ delay: 0.3 });
-            tl.to('.hero-line span', {
-                y: 0,
-                duration: 1,
-                stagger: 0.15,
-                ease: 'power4.out'
-            })
-            .to('.reveal', {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: 'power3.out'
-            }, '-=0.4');
-        });
-
-        // Scroll reveals
-        gsap.utils.toArray('.reveal-left').forEach(el => {
-            gsap.to(el, {
-                scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
-                opacity: 1, x: 0, duration: 1, ease: 'power3.out'
-            });
-        });
-        gsap.utils.toArray('.reveal-right').forEach(el => {
-            gsap.to(el, {
-                scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
-                opacity: 1, x: 0, duration: 1, ease: 'power3.out'
-            });
-        });
-        gsap.utils.toArray('.reveal-scale').forEach(el => {
-            gsap.to(el, {
-                scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
-                opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out'
-            });
-        });
-
-        // ===== Iron Particle Effect =====
-        const canvas = document.getElementById('ironParticles');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouseX = -1000, mouseY = -1000;
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        class Particle {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.originX = x;
-                this.originY = y;
-                this.size = Math.random() * 2 + 0.5;
-                this.vx = 0;
-                this.vy = 0;
-                this.friction = 0.95;
-                this.springFactor = 0.02;
-            }
-            update() {
-                // Attraction to mouse (magnetic effect)
-                const dx = mouseX - this.x;
-                const dy = mouseY - this.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 200) {
-                    const force = (200 - dist) / 200;
-                    this.vx += dx * force * 0.003;
-                    this.vy += dy * force * 0.003;
-                }
-                // Spring back
-                this.vx += (this.originX - this.x) * this.springFactor;
-                this.vy += (this.originY - this.y) * this.springFactor;
-                // Friction
-                this.vx *= this.friction;
-                this.vy *= this.friction;
-                this.x += this.vx;
-                this.y += this.vy;
-            }
-            draw() {
-                ctx.fillStyle = 'rgba(201, 169, 110, 0.6)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        // Create particles
-        for (let i = 0; i < 150; i++) {
-            particles.push(new Particle(
-                Math.random() * window.innerWidth,
-                Math.random() * window.innerHeight
-            ));
-        }
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // ===== Mobile Menu =====
-        const menuBtn = document.getElementById('menuBtn');
-        const menuClose = document.getElementById('menuClose');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        menuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
-        menuClose.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // ===== Scroll Spy Navigation =====
-        const sections = [
-            { id: 'hero', selector: '#hero' },
-            { id: 'about', selector: '#about' },
-            { id: 'experience', selector: '#experience' },
-            { id: 'works', selector: '#works' },
-            { id: 'project-dino', selector: '#project-dino' },
-            { id: 'project-sundial', selector: '#project-sundial' },
-            { id: 'project-more', selector: '#project-more' },
-            { id: 'project-research', selector: '#project-research' },
-            { id: 'skills', selector: '#skills' },
-            { id: 'contact', selector: '#contact' },
-        ];
-        const navLinks = document.querySelectorAll('.nav-link[data-section]');
-        const dropdownLinks = document.querySelectorAll('.nav-dropdown-menu a[data-project]');
-
-        function updateActiveNav() {
-            const scrollY = window.scrollY + window.innerHeight / 3;
-            let currentSection = 'hero';
-            let currentProject = null;
-
-            for (const section of sections) {
-                const el = document.querySelector(section.selector);
-                if (el && el.offsetTop <= scrollY) {
-                    currentSection = section.id;
-                }
-            }
-
-            // Check if inside works section and which project
-            if (currentSection === 'works' || ['project-dino', 'project-sundial', 'project-more', 'project-research'].includes(currentSection)) {
-                for (const pid of ['project-research', 'project-more', 'project-sundial', 'project-dino']) {
-                    const el = document.getElementById(pid);
-                    if (el && el.offsetTop <= scrollY) {
-                        currentProject = pid;
-                        currentSection = 'works';
-                        break;
-                    }
-                }
-            }
-
-            // Update main nav links
-            navLinks.forEach(link => {
-                link.classList.toggle('active', link.dataset.section === currentSection);
-            });
-
-            // Update dropdown project links
-            dropdownLinks.forEach(link => {
-                link.classList.toggle('active', link.dataset.project === currentProject);
-            });
-        }
-
-        window.addEventListener('scroll', updateActiveNav, { passive: true });
-        updateActiveNav();
-
-        // Close dropdown when clicking a project link
-        dropdownLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
-            });
-        });
-
-        // ===== Project Modals =====
-        function openModal(id) {
-            document.getElementById('modal-' + id).classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeModal(id) {
-            document.getElementById('modal-' + id).classList.remove('active');
-            document.body.style.overflow = '';
-        }
-        // Close on overlay click
-        document.querySelectorAll('.modal-overlay').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            });
-        });
-        // Close on Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
-                    modal.classList.remove('active');
-                });
-                document.body.style.overflow = '';
-            }
-        });
-    </script>
-
+      </div>
+      <h3>装置细节</h3>
+      <div class="pair">
+        <img loading="lazy" src="assets/images/page15_X12.png" alt="暗处的日晷灯光">
+        <img loading="lazy" src="assets/images/page15_X14.png" alt="表盘俯视细节">
+        <img loading="lazy" src="assets/images/page15_X10.png" alt="侧视支架与表盘">
+        <img loading="lazy" src="assets/images/page15_X16.png" alt="透过盘面的光影">
+      </div>
+      <p class="note">首页使用 AI 辅助制作的概念封面。此处展示项目原始设计图。</p>
+    </article>
+  </dialog>
+
+  <dialog class="case" id="project-heart" aria-labelledby="heart-title">
+    <div class="case-top"><span>工业设计 / 交互原型</span><button type="button" aria-label="关闭作品"><svg class="icon"><use href="#close"/></svg></button></div>
+    <article>
+      <h2 id="heart-title">智能娃娃心脏</h2>
+      <p class="credit">深圳 Maker Faire 创客展</p>
+      <p>把一颗会跳动的“心脏”放进玩偶。Arduino 控制装置模拟心跳，听到声音后，玩偶会用预设的角色语音回应。</p>
+      <img class="poster" loading="lazy" src="assets/images/page16_X4.png" alt="智能娃娃仿生心脏设计海报">
+    </article>
+  </dialog>
+
+  <dialog class="case" id="project-weird" aria-labelledby="weird-title">
+    <div class="case-top"><span>视觉创作 / 插画与海报</span><button type="button" aria-label="关闭作品"><svg class="icon"><use href="#close"/></svg></button></div>
+    <article>
+      <h2 id="weird-title">Weird 梦核海报</h2>
+      <p class="credit">深圳 unfold 书展　 /　团队创作</p>
+      <p>我和队友用高饱和的撞色、扭曲的背景和熟悉的人物形象，画出梦境中既亲切又陌生的感觉。</p>
+      <div class="pair">
+        <img loading="lazy" src="assets/images/page16_X9.png" alt="深圳 unfold 书展海报">
+        <img loading="lazy" src="assets/images/page16_X11.png" alt="梦核作品在展位上的陈列">
+        <img loading="lazy" src="assets/images/page16_X12.png" alt="荧光色梦核主题插画">
+        <img loading="lazy" src="assets/images/page16_X13.png" alt="红色梦核主题插画">
+      </div>
+      <img loading="lazy" src="assets/images/page16_X10.png" alt="书展现场">
+    </article>
+  </dialog>
+
+  <dialog class="case" id="project-timemachine" aria-labelledby="time-title">
+    <div class="case-top"><span>工业设计 / 产品造型</span><button type="button" aria-label="关闭作品"><svg class="icon"><use href="#close"/></svg></button></div>
+    <article>
+      <h2 id="time-title">时光机外观设计</h2>
+      <p class="credit">制造工艺试验课程</p>
+      <p>以复古街机作为“时光机”的造型原型，将像素图案、摇杆和发光数字管组合在一起。</p>
+      <div class="pair">
+        <img loading="lazy" src="assets/images/page17_X6.png" alt="机身像素装饰与数字管">
+        <img loading="lazy" src="assets/images/page17_X7.png" alt="机身红色部件细节">
+        <img loading="lazy" src="assets/images/page17_X8.png" alt="摇杆局部">
+        <img loading="lazy" src="assets/images/page17_X9.png" alt="像素图案按键">
+      </div>
+      <img class="poster" loading="lazy" src="assets/images/page17_X4.png" alt="时光机设计过程与最终方案">
+    </article>
+  </dialog>
+
+  <dialog class="case" id="project-board" aria-labelledby="board-title">
+    <div class="case-top"><span>视觉创作 / 版式设计</span><button type="button" aria-label="关闭作品"><svg class="icon"><use href="#close"/></svg></button></div>
+    <article>
+      <h2 id="board-title">课程展板设计</h2>
+      <p class="credit">制造工艺试验课程　 /　小组作业</p>
+      <p>通过两张展板呈现小组的设计过程与最终方案。</p>
+      <img loading="lazy" src="assets/images/page18_X7.png" alt="小组作业设计过程展板">
+      <img loading="lazy" src="assets/images/page18_X8.png" alt="小组作业最终方案展板">
+    </article>
+  </dialog>
+  <dialog id="lightbox" aria-label="作品原图">
+    <button type="button" aria-label="关闭原图"><svg class="icon"><use href="#close"/></svg></button>
+    <img alt="">
+  </dialog>
 </body>
 </html>

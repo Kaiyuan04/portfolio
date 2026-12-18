@@ -35,7 +35,7 @@
 
   /* ===== Hero ===== */
   .hero {
-    padding: 52px 40px 32px;
+    padding: 26px 40px 32px;
     background: linear-gradient(135deg, #F7F5F0 0%, #EDE8DF 50%, #F2EFE8 100%);
     border-bottom: 2px solid var(--border2);
     position: relative; overflow: hidden;
@@ -52,6 +52,13 @@
     background: radial-gradient(circle, rgba(74,143,214,0.06) 0%, transparent 70%);
     pointer-events: none;
   }
+  .portfolio-back {
+    display: inline-flex; align-items: center; min-height: 40px; position: relative;
+    font-size: 14px; font-weight: 600; color: #8B2A2A; text-decoration: none;
+  }
+  .portfolio-back:hover { text-decoration: underline; }
+  .report-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .takeaways { padding: 28px 32px; }
   .hero h1 {
     font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px;
     background: linear-gradient(135deg, #8B2A2A 0%, #A06820 100%);
@@ -671,6 +678,46 @@
   .fb-detail-toggle:hover { text-decoration:underline; }
   .fb-detail-content { display:none; padding:6px 0 2px; font-size:12.5px; line-height:1.7; color:var(--text); }
   .fb-detail-content.open { display:block; }
+
+  /* 窄屏下将资源、投放方式和价格放在同一组。 */
+  @media (max-width: 900px) {
+    .container { padding: 24px 16px; }
+    .section { padding: 20px; margin-bottom: 24px; }
+    .report-columns { grid-template-columns: 1fr; }
+    .res-list-header { display: none; }
+    .res-list-row { grid-template-columns: 56px 1fr auto; gap: 4px 10px; padding: 16px 0; }
+    .res-list-row > :first-child, .res-list-row > :nth-child(4) { grid-row: 1 / 3; }
+    .res-list-row > :nth-child(4) { grid-column: 3; }
+    .res-list-row .rl-method, .res-list-row .rl-price { grid-column: 1 / -1; text-align: left; }
+    .sentiment-legend { flex-wrap: wrap; gap: 4px 16px; }
+    .sentiment-bar { height: auto; min-height: 44px; line-height: 1.3; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 12px 18px 22px; }
+    .hero h1 { font-size: 32px; }
+    .hero .subtitle { font-size: 14px; margin-bottom: 12px; text-wrap: balance; }
+    .hero .meta { gap: 5px 12px; }
+    .tag, .pill { padding: 3px 8px; }
+    .container { padding: 14px 10px; }
+    .section { padding: 18px 14px; }
+    .section-title { font-size: 19px; margin-bottom: 16px; gap: 8px; line-height: 1.5; }
+    .section-title .icon { flex-shrink: 0; }
+    .tier-section, .mech-block, .summary-box, .takeaways, .conclusion-banner,
+    .calc-box, .welfare-card { padding: 14px; }
+    .tier-header, .kv-row, .mech-block h4 { flex-wrap: wrap; gap: 4px 8px; }
+    .kv-label { min-width: 76px; }
+    .kv-note { margin: 0; }
+    .welfare-card { flex-wrap: wrap; gap: 10px; }
+    .wc-img { width: 100%; height: auto; }
+    .bundle-table { overflow-x: auto; }
+    .bundle-table table { min-width: 440px; }
+    .section table thead th, .section table tbody td { padding: 10px 5px; font-size: 13px; }
+    .feedback-table thead { position: absolute; clip-path: inset(50%); }
+    .feedback-table tbody tr { display: grid; margin-bottom: 12px; }
+    .feedback-table .fb-dim { background: var(--card2); }
+    .feedback-table .fb-pos-text::before { content: "正面 "; color: var(--green); font-weight: 700; }
+    .feedback-table .fb-neg-text::before { content: "负面 "; color: var(--crimson); font-weight: 700; }
+  }
 </style>
 </head>
 <body>
@@ -706,6 +753,7 @@
 
 <!-- ===== Hero ===== -->
 <div class="hero">
+  <a class="portfolio-back" href="index.html#works">← 返回作品集</a>
   <h1>CFM × 灵笼联动</h1>
   <div class="subtitle">商业化拆解 — 导览 / 资源 / 玩法 / 卖 / 送 / 舆论</div>
   <div class="meta">
@@ -735,7 +783,7 @@
     </div>
 
     <!-- 三列总结：做了啥 / 卖多少 / 送什么 -->
-    <div style="margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+    <div class="report-columns" style="margin-bottom:24px;">
       <div style="background:rgba(192,64,64,0.05);border:1px solid rgba(192,64,64,0.15);border-radius:12px;padding:22px;">
         <h4 style="color:var(--crimson);font-size:14px;margin-bottom:10px;">🎯 核心资源做了啥</h4>
         <ul style="list-style:none;padding:0;margin:0;font-size:13px;color:var(--text);line-height:2;">
@@ -784,9 +832,9 @@
     </div>
 
     <!-- NZM启示 -->
-    <div style="margin-top:24px;background:rgba(139,107,174,0.05);border:1px solid rgba(139,107,174,0.18);border-radius:14px;padding:28px 32px;">
+    <div class="takeaways" style="margin-top:24px;background:rgba(139,107,174,0.05);border:1px solid rgba(139,107,174,0.18);border-radius:14px;">
       <h3 style="font-size:17px;font-weight:800;color:var(--purple);margin-bottom:18px;display:flex;align-items:center;gap:8px;">💡 对NZM的启示</h3>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div class="report-columns">
         <div style="background:rgba(255,255,255,0.6);border-radius:10px;padding:18px;">
           <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;">启示一</div>
           <p style="font-size:13px;color:var(--text);line-height:1.8;margin:0;">白发白月魁的局限性（不能拿枪，只能在特定模式使用）会引起玩家负面情绪，我们需要保证角色在核心玩法的展示空间——<b>近战天赋</b>。</p>
@@ -1356,7 +1404,7 @@
       </div>
 
       <!-- 双池对比 -->
-      <div class="mech-block mb-green" style="padding:24px 28px;">
+      <div class="mech-block mb-green">
         <h4>⚖️ 双池对比速览</h4>
         <table class="data-table">
           <thead>
@@ -1380,6 +1428,7 @@
 
     <!-- 折扣礼包 -->
     <div class="sub-title st-gold">折扣礼包（灵笼夺宝兑换商城）</div>
+    <div class="bundle-table">
     <table class="data-table">
       <thead><tr><th>礼包</th><th>内容</th><th>兑换币价格</th><th>折合人民币</th></tr></thead>
       <tbody>
@@ -1403,6 +1452,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
     <div class="img-row" style="margin-top:14px">
       <div>
         <img class="sec-img" src="assets/images/cfm/cfm-40.jpg" alt="白月魁礼包">
@@ -1617,6 +1667,7 @@
 
   </div>
 
+  <a class="portfolio-back" href="index.html#works">← 返回作品集</a>
 </div><!-- /container -->
 
 <!-- Lightbox -->
